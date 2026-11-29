@@ -157,6 +157,20 @@ describe("pickSet", () => {
     const s = shuffleOptions(q, () => 0);
     expect(s.options[s.answer]).toBe(q.options[q.answer]);
   });
+  it("통계 가중치가 있으면 어려운·인기 문제가 매우 쉬운 문제보다 먼저 뽑힌다", () => {
+    const pool = QUESTIONS.filter((q) => q.category === "vocab").slice(0, 4);
+    const [easy, hardPopular, mid1, mid2] = pool;
+    const stats = {
+      [easy.id]: { attempts: 100, wrongCount: 2, bookmarkCount: 0 },
+      [hardPopular.id]: { attempts: 100, wrongCount: 45, bookmarkCount: 25 },
+      [mid1.id]: { attempts: 100, wrongCount: 15, bookmarkCount: 0 },
+      [mid2.id]: { attempts: 100, wrongCount: 15, bookmarkCount: 0 },
+    };
+    // 동일한 난수(0.5)일 때 가중치가 가장 큰 hardPopular가 첫 순위에 오고 easy는 뒤로 밀린다.
+    const picked = pickSet(pool, emptyProgress(), "2026-11-29", "vocab", () => 0.5, stats);
+    expect(picked.some((q) => q.id === hardPopular.id)).toBe(true);
+    expect(picked.some((q) => q.id === easy.id)).toBe(false);
+  });
 });
 
 describe("totals", () => {

@@ -7,6 +7,7 @@ import { today } from "@/lib/date";
 import { recordEndlessBest, useEndlessBest, useStudyScope } from "@/lib/prefs";
 import type { Answer } from "@/lib/progress";
 import { buildEndlessDeck, pickSet, shuffleOptions, type StudyScope } from "@/lib/session";
+import { useQuestionStats } from "@/lib/stats";
 import { recordAnswers, useProgress } from "@/lib/store";
 import { syncNow } from "@/lib/sync";
 import { EndlessQuiz, EndlessResult, type EndlessOutcome } from "./EndlessQuiz";
@@ -27,6 +28,7 @@ type HistoryMarker = { hankkeut?: "quiz" | "result" | "wordbook" | "endless" | "
 
 export function App() {
   const progress = useProgress();
+  const stats = useQuestionStats();
   const [scope, setScope] = useStudyScope();
   const endlessBest = useEndlessBest();
   const [view, setView] = useState<View>({ name: "home" });
@@ -93,7 +95,9 @@ export function App() {
   };
 
   const start = (targetScope: StudyScope = scope) => {
-    const set = pickSet(QUESTIONS, progress, today(), targetScope).map((q) => shuffleOptions(q));
+    const set = pickSet(QUESTIONS, progress, today(), targetScope, Math.random, stats).map((q) =>
+      shuffleOptions(q),
+    );
     pushQuiz(set, targetScope);
   };
 

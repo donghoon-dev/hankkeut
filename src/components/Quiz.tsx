@@ -2,10 +2,11 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CATEGORY_LABEL, type Question } from "@/data/types";
-import { toggleBookmark, useBookmarks } from "@/lib/bookmarks";
+import { isBookmarked, toggleBookmark, useBookmarks } from "@/lib/bookmarks";
 import type { Answer } from "@/lib/progress";
 import { reportUrl } from "@/lib/report";
 import { shuffleOptions } from "@/lib/session";
+import { useQuestionStats, wrongRate } from "@/lib/stats";
 import { spacingDiff } from "@/lib/text";
 import { GlossaryText } from "./GlossaryText";
 import { StarIcon } from "./Wordbook";
@@ -330,7 +331,9 @@ interface FeedbackProps {
 
 export function Feedback({ ref, q, correct, chosen, unsure, onUnsure }: FeedbackProps) {
   const bookmarks = useBookmarks();
-  const saved = Boolean(bookmarks.items[q.id]);
+  const stats = useQuestionStats();
+  const saved = isBookmarked(bookmarks, q.id);
+  const missPct = wrongRate(stats[q.id]);
 
   return (
     <section
@@ -338,9 +341,20 @@ export function Feedback({ ref, q, correct, chosen, unsure, onUnsure }: Feedback
       className="animate-rise mt-6 scroll-mb-32 rounded-3xl bg-surface p-5 shadow-[0_1px_0_var(--line)]"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className={`font-semibold ${correct ? "text-good" : "text-bad"}`}>
-          {correct ? "정답이에요" : `정답은 '${q.options[q.answer]}'`}
-        </p>
+        <div className="flex flex-wrap items-center gap-2">
+          <p className={`font-semibold ${correct ? "text-good" : "text-bad"}`}>
+            {correct ? "정답이에요" : `정답은 '${q.options[q.answer]}'`}
+          </p>
+          {missPct !== null && (
+            <span
+              className={`rounded-full px-2.5 py-0.5 text-xs font-medium tabular-nums ${
+                missPct >= 50 ? "bg-accent-soft text-accent" : "bg-bg text-muted"
+              }`}
+            >
+              오답률 {missPct}%
+            </span>
+          )}
+        </div>
         <div className="flex items-center gap-1.5">
           <button
             type="button"

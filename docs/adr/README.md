@@ -23,3 +23,4 @@
 | [0008](0008-optional-login-supabase.md) | 선택형 로그인: Supabase + Google, 답 기록 동기화 | 개발·제품 | 채택 |
 | [0009](0009-versioning-and-changelog.md) | 제품 마일스톤 기반 버저닝(SemVer)과 버전 노트 | 개발·제품 | 채택 |
 | [0010](0010-three-question-set-and-scope.md) | 학습 1회 3문제 조정 및 영역 선택 지원 | 제품 | 채택 |
+| [0011](0011-bookmarks-sync-and-question-stats.md) | 단어장 서버 동기화와 문제별 오답률·가중치 출제 알고리즘 | 개발·제품 | 채택 |

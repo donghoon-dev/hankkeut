@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CATEGORY_LABEL, type Question } from "@/data/types";
-import { toggleBookmark, useBookmarks } from "@/lib/bookmarks";
+import { isBookmarked, toggleBookmark, useBookmarks } from "@/lib/bookmarks";
 import type { Answer } from "@/lib/progress";
 import { SCOPE_LABEL, type StudyScope } from "@/lib/session";
 import { Feedback, Prompt, SpacingOption } from "./Quiz";
@@ -274,7 +274,7 @@ interface ResultProps {
 export function EndlessResult({ scope, outcome, best, isNewRecord, onHome, onRetry }: ResultProps) {
   const bookmarks = useBookmarks();
   const missed = outcome.missed;
-  const saved = missed ? Boolean(bookmarks.items[missed.q.id]) : false;
+  const saved = missed ? isBookmarked(bookmarks, missed.q.id) : false;
 
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col px-5 pt-[max(env(safe-area-inset-top),1.25rem)] pb-44">

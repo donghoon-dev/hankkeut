@@ -1,5 +1,5 @@
 import { CATEGORY_LABEL, type Question } from "@/data/types";
-import { toggleBookmark, useBookmarks } from "@/lib/bookmarks";
+import { isBookmarked, toggleBookmark, useBookmarks } from "@/lib/bookmarks";
 import { addDays } from "@/lib/date";
 import { grass, streak, type Answer, type Progress } from "@/lib/progress";
 import { SCOPE_LABEL, type StudyScope } from "@/lib/session";
@@ -70,7 +70,7 @@ export function Result({ progress, set, answers, day, scope, customHeading, onHo
           <p className="text-sm text-muted">다시 볼 문제</p>
           <ul className="mt-3 space-y-3.5">
             {wrong.map(({ q, answer }) => {
-              const saved = Boolean(bookmarks.items[q.id]);
+              const saved = isBookmarked(bookmarks, q.id);
               return (
                 <li key={q.id} className="flex items-start justify-between gap-2 text-[15px] leading-relaxed">
                   <div className="min-w-0 flex-1">

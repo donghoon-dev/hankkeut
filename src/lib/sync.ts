@@ -1,16 +1,27 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import {
+  forBookmarksUser,
+  getBookmarks,
+  mergeBookmarks,
+  onBookmarkToggle,
+  updateBookmarks,
+  type BookmarkEntry,
+} from "./bookmarks";
 import { forUser, isEmptyProgress, mergeBaselines, mergeEvents, type AnswerEvent } from "./journal";
 import { migrate, type Progress } from "./progress";
+import { refreshStatsCache } from "./stats";
 import { getJournal, updateJournal } from "./store";
 import { authEnabled, supabase } from "./supabase";
 
 /**
- * 로그인한 사람의 기록을 서버와 맞춘다. (docs/adr/0008)
- * 1) 아직 안 올린 이벤트를 올린다. id가 기본 키라 다시 보내도 한 번만 저장된다(멱등).
+ * 로그인한 사람의 학습 기록과 단어장을 서버와 맞춘다. (docs/adr/0008, docs/adr/0011)
+ * 1) 아직 안 올린 답 이벤트를 올린다. id가 기본 키라 다시 보내도 한 번만 저장된다(멱등).
  * 2) 이 기기의 기준점을 한 번 올린다.
  * 3) 서버의 모든 이벤트와 기준점을 받아 합친다.
+ * 4) 단어장(user_bookmarks)을 LWW(updated_at 최신 우선)로 합쳐 양방향 동기화한다.
+ * 5) 마지막 통계 집계 후 6시간이 지났으면 주기 집계 RPC(maybe_refresh_question_stats)를 호출한다.
  * 실패해도 기기 기록은 그대로라 다음에 다시 하면 된다.
  */
 
@@ -41,6 +52,7 @@ function start() {
       currentUserId = session.user.id;
       const wasSameMember = account.status === "member" && prevUserId === session.user.id;
       updateJournal((j) => forUser(j, session.user.id));
+      updateBookmarks((b) => forBookmarksUser(b, session.user.id));
       set({ status: "member", email: session.user.email ?? undefined, error: undefined });
       if (!wasSameMember) void syncNow();
     } else {
@@ -51,6 +63,9 @@ function start() {
   window.addEventListener("online", () => void syncNow());
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible") void syncNow();
+  });
+  onBookmarkToggle(() => {
+    if (account.status === "member") void syncNow();
   });
 }
 
@@ -96,6 +111,12 @@ interface EventRow {
   answered_at: string;
 }
 
+interface BookmarkRow {
+  question_id: string;
+  saved: boolean;
+  updated_at: string;
+}
+
 const toRow = (e: AnswerEvent): EventRow => ({
   id: e.id,
   set_id: e.setId,
@@ -137,6 +158,48 @@ export function syncNow(): Promise<void> {
   return running;
 }
 
+async function syncBookmarks(userId: string) {
+  const sb = supabase();
+  if (!sb) return;
+  try {
+    const { data, error } = await sb
+      .from("user_bookmarks")
+      .select("question_id,saved,updated_at");
+    if (error || !data) return;
+
+    const remoteMap: Record<string, BookmarkEntry> = {};
+    for (const row of data as BookmarkRow[]) {
+      remoteMap[row.question_id] = {
+        saved: row.saved,
+        updatedAt: new Date(row.updated_at).toISOString(),
+      };
+    }
+
+    if (currentUserId !== userId) return;
+
+    const local = getBookmarks();
+    const toUpload: BookmarkRow[] = [];
+    for (const [id, entry] of Object.entries(local.entries)) {
+      const rem = remoteMap[id];
+      if (!rem || entry.updatedAt > rem.updatedAt) {
+        toUpload.push({ question_id: id, saved: entry.saved, updated_at: entry.updatedAt });
+      }
+    }
+
+    if (toUpload.length > 0) {
+      const { error: upsertErr } = await sb
+        .from("user_bookmarks")
+        .upsert(toUpload, { onConflict: "user_id,question_id" });
+      if (upsertErr) return;
+    }
+
+    if (currentUserId !== userId) return;
+    updateBookmarks((now) => mergeBookmarks(now, remoteMap, userId));
+  } catch {
+    // 0002 마이그레이션 전이거나 일시 오류면 학습 기록 동기화는 방해하지 않는다.
+  }
+}
+
 async function run() {
   const sb = supabase();
   const userId = currentUserId;
@@ -157,7 +220,10 @@ async function run() {
     if (!j.baselineSynced && !isEmptyProgress(j.baseline)) {
       const { error } = await sb
         .from("baselines")
-        .upsert({ device_id: j.deviceId, progress: j.baseline }, { onConflict: "user_id,device_id", ignoreDuplicates: true });
+        .upsert(
+          { device_id: j.deviceId, progress: j.baseline },
+          { onConflict: "user_id,device_id", ignoreDuplicates: true },
+        );
       if (error) throw error;
     }
 
@@ -197,6 +263,15 @@ async function run() {
         baselineSynced: true,
       };
     });
+
+    // 4) 단어장 동기화 및 주기 통계 갱신 (0002 마이그레이션 전에는 조용히 건너뜀)
+    await syncBookmarks(userId);
+    void sb
+      .rpc("maybe_refresh_question_stats")
+      .then(({ data }) => {
+        if (data === true) void refreshStatsCache(true);
+      });
+
     set({ syncing: false, lastSynced: new Date().toISOString() });
   } catch (e) {
     set({ syncing: false, error: e instanceof Error ? e.message : "동기화 실패" });

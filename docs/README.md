@@ -24,6 +24,6 @@
 
 1. ~~이름~~: 화면 이름은 **`한 끗`**(표준국어대사전 띄어쓰기 기준), 저장소 이름은 `hankkeut`로 확정. ([naming.md](product/naming.md))
 2. ~~로그인·기기 간 동기화~~: 선택형 로그인으로 결정. [ADR 0008](adr/0008-optional-login-supabase.md)
-3. **익명 사용 신호 수집**: 문제별 정답률을 모아야 어려운·잘못된 문제를 찾는다. 서버 저장소가 필요하다. [pipeline.md](content/pipeline.md) 4단계
+3. ~~익명 사용 신호 수집~~: 로그인 기록·단어장만 `SECURITY DEFINER`로 주기 집계해 공개 통계(`question_stats`) 생성으로 결정. [ADR 0011](adr/0011-bookmarks-sync-and-question-stats.md)
 4. **LLM 초안 생성 도입 여부와 비용 상한**: [pipeline.md](content/pipeline.md) 1단계
 5. **콘텐츠 감수 주체**: 본인 검수로 충분한가, 국어 전공자 감수를 받을 것인가. [concept.md](product/concept.md) 위험 요소

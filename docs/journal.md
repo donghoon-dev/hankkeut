@@ -32,3 +32,4 @@
 - `v0.3.0`: 해설 문법 용어 24개 사전(`src/data/glossary.ts`)과 점선 밑줄 터치 풀이(`GlossaryText`) 추가.
 - `v0.4.0`: 즐겨찾기(담아두기, `src/lib/bookmarks.ts`) 및 영역별 모아보기·복습이 가능한 '내 단어장'(`Wordbook`) 추가.
 - `v0.5.0`: 틀릴 때까지 연속 정답 최고 기록을 세우는 '끝까지 도전' 모드(`EndlessQuiz`)와 홈 오늘 남은 복습 수·영역별 진행률·잔디 단계 안내 추가.
+- `v0.6.0`: 단어장 LWW 서버 동기화(`user_bookmarks`) 및 문제별 오답률 표시·난이도/인기 기반 Efraimidis-Spirakis 가중치 출제 알고리즘 구현([ADR 0011](adr/0011-bookmarks-sync-and-question-stats.md), `supabase/migrations/0002_bookmarks_and_stats.sql`), `/privacy` 반영.
