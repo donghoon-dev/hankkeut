@@ -21,3 +21,4 @@
 - 남은 것: 이름 확정 → GitHub 저장소 연결 → Vercel 배포. 문제 출처 원문 대조 검수.
 - 문제 120개 초안 → 영역별 검수 에이전트가 표준국어대사전·「한글 맞춤법」 원문과 대조(ok/fix/drop). 119개 추가(어휘 '반나절' 제외, 30여 개 수정). 총 197문제.
 - 도구 독립: 규칙을 AGENTS.md로 모음(CLAUDE.md는 연결만), docs/status.md(현황·할 일), 문제 일괄 추가 순서와 프롬프트(batch-workflow.md), `content:merge` 스크립트, 검수 기록을 docs/reviews/content/에 보관.
+- 동기화·서비스 워커 보강: 진행 중 동기화 재실행 예약, 앱 복귀 시(`visibilitychange`) 자동 동기화·날짜 갱신, 계정 전환 시 저널 분리(`userId`), OAuth 시작 실패 표시, SW 정상 응답만 캐시 및 첫 방문 정적 자산 미리 채우기(`v2`). Supabase SQL 실행 완료 체크.

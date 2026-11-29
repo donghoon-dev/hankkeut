@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { isEmptyProgress, mergeBaselines, mergeEvents, type AnswerEvent } from "./journal";
+import { forUser, isEmptyProgress, mergeBaselines, mergeEvents, type AnswerEvent } from "./journal";
 import { migrate, type Progress } from "./progress";
 import { getJournal, updateJournal } from "./store";
 import { authEnabled, supabase } from "./supabase";
@@ -23,6 +23,7 @@ export interface Account {
 }
 
 let account: Account = { status: authEnabled ? "loading" : "guest", syncing: false };
+let currentUserId: string | undefined;
 const listeners = new Set<() => void>();
 const set = (patch: Partial<Account>) => {
   account = { ...account, ...patch };
@@ -36,14 +37,21 @@ function start() {
   started = true;
   sb.auth.onAuthStateChange((_event, session) => {
     if (session?.user) {
-      const wasMember = account.status === "member";
-      set({ status: "member", email: session.user.email ?? undefined });
-      if (!wasMember) void syncNow();
+      const prevUserId = currentUserId;
+      currentUserId = session.user.id;
+      const wasSameMember = account.status === "member" && prevUserId === session.user.id;
+      updateJournal((j) => forUser(j, session.user.id));
+      set({ status: "member", email: session.user.email ?? undefined, error: undefined });
+      if (!wasSameMember) void syncNow();
     } else {
-      set({ status: "guest", email: undefined, lastSynced: undefined });
+      currentUserId = undefined;
+      set({ status: "guest", email: undefined, lastSynced: undefined, error: undefined });
     }
   });
   window.addEventListener("online", () => void syncNow());
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") void syncNow();
+  });
 }
 
 export function useAccount(): Account {
@@ -58,11 +66,19 @@ export function useAccount(): Account {
   );
 }
 
-export async function signIn() {
-  await supabase()?.auth.signInWithOAuth({
+export async function signIn(): Promise<string | null> {
+  const sb = supabase();
+  if (!sb) return null;
+  set({ error: undefined });
+  const { error } = await sb.auth.signInWithOAuth({
     provider: "google",
     options: { redirectTo: window.location.origin },
   });
+  if (error) {
+    set({ error: error.message });
+    return error.message;
+  }
+  return null;
 }
 
 /** 로그아웃해도 이 기기의 기록은 남는다(비회원 기록으로 이어서 쓴다). */
@@ -102,16 +118,29 @@ const fromRow = (r: EventRow): AnswerEvent => ({
 
 const PAGE = 1000;
 let running: Promise<void> | null = null;
+let rerun = false;
 
 export function syncNow(): Promise<void> {
   if (account.status !== "member") return Promise.resolve();
-  running ??= run().finally(() => (running = null));
+  if (running) {
+    // 진행 중인 동기화가 끝난 뒤 새로 쌓인 이벤트를 놓치지 않도록 한 번 더 돈다.
+    rerun = true;
+    return running;
+  }
+  running = run().finally(() => {
+    running = null;
+    if (rerun) {
+      rerun = false;
+      void syncNow();
+    }
+  });
   return running;
 }
 
 async function run() {
   const sb = supabase();
-  if (!sb) return;
+  const userId = currentUserId;
+  if (!sb || !userId) return;
   set({ syncing: true, error: undefined });
   try {
     const j = getJournal();
@@ -139,6 +168,7 @@ async function run() {
         .from("answer_events")
         .select("id,set_id,question_id,correct,unsure,day,answered_at")
         .order("answered_at")
+        .order("id")
         .range(from, from + PAGE - 1);
       if (error) throw error;
       remote.push(...(data as EventRow[]).map(fromRow));
@@ -147,6 +177,12 @@ async function run() {
     const { data: bases, error: baseError } = await sb.from("baselines").select("progress");
     if (baseError) throw baseError;
 
+    // 동기화 도중 로그아웃했거나 계정이 바뀌었으면 결과를 버린다.
+    if (currentUserId !== userId) {
+      set({ syncing: false });
+      return;
+    }
+
     // 3) 합치기. 받는 동안 새로 쌓인 이벤트도 잃지 않게 최신 journal에 합친다.
     updateJournal((now) => {
       let baseline: Progress = now.baseline;
@@ -154,6 +190,7 @@ async function run() {
       const uploaded = new Set([...now.synced, ...pending.map((e) => e.id), ...remote.map((e) => e.id)]);
       return {
         ...now,
+        userId,
         baseline,
         events: mergeEvents(now.events, remote),
         synced: [...uploaded],

@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import type { DateKey } from "./date";
+import { today, type DateKey } from "./date";
 import { loadJournal, replay, saveJournal, toEvents, type Journal } from "./journal";
 import type { Answer, Progress } from "./progress";
 
@@ -58,4 +58,36 @@ export function updateJournal(change: (j: Journal) => Journal) {
 /** 학습 1회를 마쳤을 때. 답을 이벤트로 쌓는다. */
 export function recordAnswers(answers: Answer[], day: DateKey) {
   updateJournal((j) => ({ ...j, events: [...j.events, ...toEvents(answers, day)] }));
+}
+
+// 앱을 열어 둔 채 자정을 넘겼을 때 화면 날짜가 자동으로 바뀌게 한다.
+let currentDay: DateKey = today();
+const dayListeners = new Set<() => void>();
+let dayStarted = false;
+
+function refreshDay() {
+  const next = today();
+  if (next !== currentDay) {
+    currentDay = next;
+    dayListeners.forEach((fn) => fn());
+  }
+}
+
+export function useToday(): DateKey {
+  return useSyncExternalStore(
+    (fn) => {
+      if (!dayStarted) {
+        dayStarted = true;
+        document.addEventListener("visibilitychange", () => {
+          if (document.visibilityState === "visible") refreshDay();
+        });
+        window.addEventListener("focus", refreshDay);
+      }
+      dayListeners.add(fn);
+      refreshDay();
+      return () => dayListeners.delete(fn);
+    },
+    () => currentDay,
+    () => currentDay,
+  );
 }

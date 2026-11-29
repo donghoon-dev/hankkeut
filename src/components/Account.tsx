@@ -80,8 +80,8 @@ export function Account() {
           <button
             onClick={async () => {
               setBusy(true);
-              await signIn();
-              setBusy(false);
+              const err = await signIn();
+              if (err) setBusy(false);
             }}
             disabled={busy}
             className="mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl border border-line bg-surface text-[15px] font-medium transition hover:border-accent/50 disabled:opacity-60"
@@ -89,6 +89,11 @@ export function Account() {
             <GoogleMark />
             Google로 계속하기
           </button>
+          {account.error && (
+            <p className="mt-2 text-center text-[13px] text-bad" role="alert">
+              로그인을 시작하지 못했어요. 잠시 뒤 다시 시도해 주세요.
+            </p>
+          )}
           <p className="mt-2 text-center text-[12px] text-muted">지금까지의 기록을 그대로 옮겨요. 로그인하지 않아도 계속 쓸 수 있어요.</p>
         </div>
       )}

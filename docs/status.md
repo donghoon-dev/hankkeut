@@ -19,7 +19,7 @@
 선택형 로그인을 켜려면 아래가 필요하다. 자세한 순서는 [ADR 0008 "설정 순서"](adr/0008-optional-login-supabase.md#설정-순서-콘솔에서-사람이-한다).
 
 - [x] Supabase 프로젝트 만들기 (서울, 자동 API 권한 끔, RLS 자동 켬)
-- [ ] SQL Editor에서 `supabase/migrations/0001_answer_events.sql` 실행
+- [x] SQL Editor에서 `supabase/migrations/0001_answer_events.sql` 실행
 - [ ] Google Cloud OAuth 클라이언트(Web). 리디렉션 URI: `https://<project-ref>.supabase.co/auth/v1/callback`. Client ID·secret은 Supabase → Authentication → Providers → Google에만
 - [ ] Supabase → Authentication → URL Configuration: Site URL `https://hankkeut-gules.vercel.app`, Redirect URLs에 그 주소와 `http://localhost:3123/**`
 - [ ] Vercel 환경 변수 2개(`.env.example`) 넣고 다시 배포

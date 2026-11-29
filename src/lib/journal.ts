@@ -22,12 +22,17 @@ export interface Journal {
   version: 2;
   /** 이 기기를 구분하는 id. 기준점을 서버에 올릴 때 쓴다. */
   deviceId: string;
+  /** 마지막으로 동기화한 계정 id. 다른 계정으로 바뀔 때 기록이 섞이지 않게 구분한다. */
+  userId?: string;
   baseline: Progress;
   events: AnswerEvent[];
   /** 서버에 올라간 이벤트 id */
   synced: string[];
   baselineSynced: boolean;
 }
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const isUuid = (v: unknown): v is string => typeof v === "string" && UUID_RE.test(v);
 
 export const uuid = () => crypto.randomUUID();
 
@@ -39,6 +44,18 @@ export const emptyJournal = (): Journal => ({
   synced: [],
   baselineSynced: false,
 });
+
+/**
+ * 로그인한 계정에 맞게 저널을 정리한다.
+ * - 비회원(userId 없음)에서 첫 로그인: 기존 기록을 그대로 이 계정에 연결한다.
+ * - 같은 계정 재로그인: 그대로 이어서 쓴다.
+ * - 다른 계정으로 전환: 이전 계정의 기록과 이벤트 id가 섞이지 않게 새 저널로 시작한다.
+ */
+export function forUser(j: Journal, userId: string): Journal {
+  if (j.userId && j.userId !== userId) return { ...emptyJournal(), userId };
+  if (j.userId === userId) return j;
+  return { ...j, userId };
+}
 
 /** 학습 1회의 답을 이벤트로 만든다. */
 export function toEvents(answers: Answer[], day: DateKey, now: Date = new Date()): AnswerEvent[] {
@@ -55,9 +72,11 @@ export function toEvents(answers: Answer[], day: DateKey, now: Date = new Date()
   }));
 }
 
-/** 기준점 위에 이벤트를 시간순으로, 학습 1회 단위로 다시 계산한다. */
+/** 기준점 위에 이벤트를 날짜·시간순으로, 학습 1회 단위로 다시 계산한다. */
 export function replay(baseline: Progress, events: AnswerEvent[]): Progress {
-  const sorted = [...events].sort((a, b) => a.at.localeCompare(b.at) || a.id.localeCompare(b.id));
+  const sorted = [...events].sort(
+    (a, b) => a.day.localeCompare(b.day) || a.at.localeCompare(b.at) || a.id.localeCompare(b.id),
+  );
   const sets = new Map<string, AnswerEvent[]>();
   for (const e of sorted) {
     const list = sets.get(e.setId);
@@ -117,7 +136,8 @@ export function parseJournal(raw: unknown): Journal | null {
   const j = raw as Journal;
   return {
     version: 2,
-    deviceId: typeof j.deviceId === "string" ? j.deviceId : uuid(),
+    deviceId: isUuid(j.deviceId) ? j.deviceId : uuid(),
+    ...(isUuid(j.userId) ? { userId: j.userId } : {}),
     baseline: migrate(j.baseline),
     events: Array.isArray(j.events) ? j.events : [],
     synced: Array.isArray(j.synced) ? j.synced : [],
@@ -127,8 +147,13 @@ export function parseJournal(raw: unknown): Journal | null {
 
 export function loadJournal(): Journal {
   try {
-    const saved = parseJournal(JSON.parse(localStorage.getItem(KEY) ?? "null"));
-    if (saved) return saved;
+    const raw: unknown = JSON.parse(localStorage.getItem(KEY) ?? "null");
+    const saved = parseJournal(raw);
+    if (saved) {
+      // 손상된 deviceId가 새로 채워졌으면 실행할 때마다 바뀌지 않게 저장한다.
+      if ((raw as { deviceId?: unknown })?.deviceId !== saved.deviceId) saveJournal(saved);
+      return saved;
+    }
     const legacy = localStorage.getItem(LEGACY_KEY);
     const fresh = { ...emptyJournal(), baseline: legacy ? migrate(JSON.parse(legacy)) : emptyProgress() };
     // 기기 id가 실행할 때마다 바뀌지 않게 바로 저장한다.

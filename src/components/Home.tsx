@@ -1,7 +1,7 @@
 import { QUESTIONS } from "@/data/questions";
 import { APP_NAME, APP_TAGLINE } from "@/lib/brand";
-import { today } from "@/lib/date";
 import { grass, longestStreak, streak, totals, type Progress } from "@/lib/progress";
+import { useToday } from "@/lib/store";
 import { Grass, GrassLegend } from "./Grass";
 import { Account } from "./Account";
 import { InstallHint } from "./InstallHint";
@@ -9,7 +9,7 @@ import { InstallHint } from "./InstallHint";
 const WEEKS = 18;
 
 export function Home({ progress, onStart }: { progress: Progress; onStart: () => void }) {
-  const day = today();
+  const day = useToday();
   const current = streak(progress, day);
   const best = longestStreak(progress);
   const doneToday = (progress.days[day]?.sets ?? 0) > 0;
