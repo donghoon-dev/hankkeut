@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 한끗 (작업명)
 
-## Getting Started
+> 하루 2분, 한 끗 다른 우리말
 
-First, run the development server:
+맞춤법·띄어쓰기·어휘를 하루 6문제씩 익히는 웹앱. 모든 해설에 국립국어원 출처(「한글 맞춤법」·「표준어 규정」·「표준국어대사전」)가 붙어 있고, 연속 학습 일수와 잔디로 매일 돌아오게 한다. 홈 화면에 설치하면 앱처럼 쓸 수 있다(PWA).
+
+- 기획과 결정: [docs/](docs/README.md)
+- 문제 작성 규칙: [docs/content/style-guide.md](docs/content/style-guide.md)
+
+## 실행
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| 명령 | 하는 일 |
+|---|---|
+| `npm run dev` | 개발 서버 (http://localhost:3000) |
+| `npm test` | 학습 로직 테스트 (vitest) |
+| `npm run content:check` | 문제 JSON 검증 |
+| `npm run build` | 검증 후 production 빌드 |
+| `npm run lint` | ESLint |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+서비스 워커는 production 빌드에서만 등록된다. PWA를 확인하려면 `npm run build && npm start`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 구조
 
-## Learn More
+```
+content/questions/   문제 은행 (spelling, spacing, vocab).json
+scripts/             콘텐츠 검증 스크립트
+src/app/             페이지, 매니페스트, 아이콘
+src/components/      화면 (Home, Quiz, Result, Grass, InstallHint)
+src/data/            문제 타입, 출처 URL 생성, 로더
+src/lib/             학습 로직 (간격 반복, 연속 학습, 잔디), 저장소
+public/sw.js         서비스 워커
+docs/                기획, 설계, 의사결정 기록(ADR), 진행 기록
+```
 
-To learn more about Next.js, take a look at the following resources:
+## 배포
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Vercel에 GitHub 저장소를 연결하면 main 푸시마다 자동 배포된다. 환경 변수는 아직 없다.
