@@ -22,7 +22,7 @@ export function Home({ progress, onStart }: { progress: Progress; onStart: () =>
 
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col px-5 pt-[max(env(safe-area-inset-top),1.25rem)] pb-36">
-      <header className="flex items-baseline justify-between py-3">
+      <header className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 py-3">
         <h1 className="font-serif text-2xl font-bold tracking-tight">{APP_NAME}</h1>
         <p className="text-[13px] text-muted">{APP_TAGLINE}</p>
       </header>

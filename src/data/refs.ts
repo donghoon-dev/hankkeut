@@ -1,3 +1,4 @@
+import { tidy } from "../lib/text";
 import type { Reference } from "./types";
 
 // 국립국어원 「한국어 어문 규범」 원문 (2017. 3. 28. 시행 고시본)
@@ -15,9 +16,9 @@ export type RawRef =
 export function resolveRef(ref: RawRef): Reference {
   switch (ref.kind) {
     case "rule":
-      return { source: "한글 맞춤법", detail: ref.detail, url: SPELLING_RULES_URL };
+      return { source: "한글 맞춤법", detail: tidy(ref.detail), url: SPELLING_RULES_URL };
     case "standard":
-      return { source: "표준어 규정", detail: ref.detail, url: STANDARD_RULES_URL };
+      return { source: "표준어 규정", detail: tidy(ref.detail), url: STANDARD_RULES_URL };
     case "dict":
       return {
         source: "표준국어대사전",

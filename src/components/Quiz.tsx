@@ -185,7 +185,11 @@ function Feedback({ q, correct }: { q: Question; correct: boolean }) {
 
       <div className="mt-4 rounded-2xl bg-bg px-4 py-3">
         <p className="text-xs text-muted">예문</p>
-        <p className="mt-1 font-serif text-[15px] leading-relaxed">{q.example}</p>
+        {q.example.split(" / ").map((line) => (
+          <p key={line} className="mt-1 font-serif text-[15px] leading-relaxed">
+            {line}
+          </p>
+        ))}
       </div>
 
       <div className="mt-4">
@@ -197,7 +201,7 @@ function Feedback({ q, correct }: { q: Question; correct: boolean }) {
                 href={r.url}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1 rounded-full border border-line px-3 py-1.5 text-[13px] transition hover:border-accent/60"
+                className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-line px-3 py-1.5 text-[13px] transition hover:border-accent/60"
               >
                 {r.source} {r.detail}
                 <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden className="text-muted">
