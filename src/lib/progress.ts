@@ -156,6 +156,20 @@ export function totals(p: Progress, activeIds?: ReadonlySet<string> | ReadonlyMa
   return { correct, total, learned };
 }
 
+/** 오늘 복습할 때가 된(due <= day) 문제 수를 센다. */
+export function dueCount(
+  p: Progress,
+  day: DateKey,
+  activeIds?: ReadonlySet<string> | ReadonlyMap<string, unknown>,
+): number {
+  let count = 0;
+  for (const [id, card] of Object.entries(p.cards)) {
+    if (activeIds && !activeIds.has(id)) continue;
+    if (card.due <= day) count++;
+  }
+  return count;
+}
+
 // ---- 저장 형식 ----
 
 /** 저장된 Progress를 읽는다. 저장은 journal.ts가 맡는다. */

@@ -1,7 +1,18 @@
 import { describe, expect, it } from "vitest";
 import { QUESTIONS } from "@/data/questions";
-import { emptyProgress, grass, longestStreak, nextBox, recordSet, streak, totals, type CardState, type Progress } from "./progress";
-import { pickSet, shuffleOptions } from "./session";
+import {
+  dueCount,
+  emptyProgress,
+  grass,
+  longestStreak,
+  nextBox,
+  recordSet,
+  streak,
+  totals,
+  type CardState,
+  type Progress,
+} from "./progress";
+import { buildEndlessDeck, pickSet, shuffleOptions } from "./session";
 
 const withDays = (...days: string[]): Progress => {
   const p = emptyProgress();
@@ -94,33 +105,51 @@ describe("grass", () => {
 });
 
 describe("pickSet", () => {
-  it("영역별 2문제씩 6문제", () => {
-    const set = pickSet(QUESTIONS, emptyProgress(), "2026-11-29");
-    expect(set).toHaveLength(6);
-    expect(set.map((q) => q.category)).toEqual([
-      "spelling", "spelling", "spacing", "spacing", "vocab", "vocab",
-    ]);
+  it("전체(섞어서)는 영역별 1문제씩 3문제", () => {
+    const set = pickSet(QUESTIONS, emptyProgress(), "2026-11-29", "all");
+    expect(set).toHaveLength(3);
+    expect(set.map((q) => q.category)).toEqual(["spelling", "spacing", "vocab"]);
+  });
+  it("특정 영역을 고르면 해당 영역 3문제만 나온다", () => {
+    const set = pickSet(QUESTIONS, emptyProgress(), "2026-11-29", "vocab");
+    expect(set).toHaveLength(3);
+    expect(set.every((q) => q.category === "vocab")).toBe(true);
   });
   it("복습할 때가 된 문제를 먼저 낸다", () => {
     const target = QUESTIONS.find((q) => q.category === "vocab")!;
     const p = recordSet(emptyProgress(), [{ id: target.id, correct: false }], "2026-11-28");
-    const set = pickSet(QUESTIONS, p, "2026-11-29");
-    expect(set.filter((q) => q.category === "vocab")[0].id).toBe(target.id);
+    const set = pickSet(QUESTIONS, p, "2026-11-29", "all");
+    expect(set.find((q) => q.category === "vocab")?.id).toBe(target.id);
   });
-  it("복습할 문제가 밀려 있어도 영역마다 새 문제를 1개는 낸다", () => {
+  it("세 영역 모두 복습이 밀려 있어도 3문제 중 최소 1문제는 새 문제를 낸다", () => {
+    const sp = QUESTIONS.find((q) => q.category === "spelling")!;
+    const sc = QUESTIONS.find((q) => q.category === "spacing")!;
+    const vc = QUESTIONS.find((q) => q.category === "vocab")!;
+    let p = recordSet(emptyProgress(), [{ id: sp.id, correct: false }], "2026-11-20");
+    p = recordSet(p, [{ id: sc.id, correct: false }], "2026-11-22");
+    p = recordSet(p, [{ id: vc.id, correct: false }], "2026-11-28");
+    const set = pickSet(QUESTIONS, p, "2026-11-29", "all", () => 0);
+    expect(set).toHaveLength(3);
+    expect(set.filter((q) => !p.cards[q.id]).length).toBe(1);
+    // 가장 덜 급한 복습(vocab) 자리가 새 문제로 바뀐다.
+    expect(set.find((q) => q.category === "spelling")?.id).toBe(sp.id);
+    expect(set.find((q) => q.category === "spacing")?.id).toBe(sc.id);
+    expect(p.cards[set.find((q) => q.category === "vocab")!.id]).toBeUndefined();
+  });
+  it("특정 영역에서 복습이 밀려 있어도 새 문제 1개를 보장한다", () => {
     const vocab = QUESTIONS.filter((q) => q.category === "vocab");
     const overdue = vocab.slice(0, 5);
     const p = recordSet(emptyProgress(), overdue.map((q) => ({ id: q.id, correct: false })), "2026-11-20");
-    const picked = pickSet(QUESTIONS, p, "2026-11-29").filter((q) => q.category === "vocab");
-    expect(picked).toHaveLength(2);
-    expect(picked.filter((q) => p.cards[q.id]).length).toBe(1);
+    const picked = pickSet(QUESTIONS, p, "2026-11-29", "vocab");
+    expect(picked).toHaveLength(3);
+    expect(picked.filter((q) => p.cards[q.id]).length).toBe(2);
     expect(picked.filter((q) => !p.cards[q.id]).length).toBe(1);
   });
   it("새 문제가 바닥나면 복습으로 모두 채운다", () => {
     const spacing = QUESTIONS.filter((q) => q.category === "spacing");
     const p = recordSet(emptyProgress(), spacing.map((q) => ({ id: q.id, correct: false })), "2026-11-20");
-    const picked = pickSet(QUESTIONS, p, "2026-11-29").filter((q) => q.category === "spacing");
-    expect(picked).toHaveLength(2);
+    const picked = pickSet(QUESTIONS, p, "2026-11-29", "spacing");
+    expect(picked).toHaveLength(3);
     expect(picked.every((q) => p.cards[q.id])).toBe(true);
   });
   it("보기를 섞어도 정답은 그대로다", () => {
@@ -139,5 +168,27 @@ describe("totals", () => {
     expect(totals(p).learned).toBe(2);
     expect(totals(p, new Set(["sp-keep"])).learned).toBe(1);
     expect(totals(p, new Set(["sp-keep"])).total).toBe(2);
+  });
+  it("오늘 복습할 문제 수를 현행 문제 기준으로 센다", () => {
+    const p = recordSet(
+      emptyProgress(),
+      [
+        { id: "due-active", correct: false },
+        { id: "due-retired", correct: false },
+        { id: "later-active", correct: true },
+      ],
+      "2026-11-28",
+    );
+    expect(dueCount(p, "2026-11-29", new Set(["due-active", "later-active"]))).toBe(1);
+  });
+});
+
+describe("buildEndlessDeck", () => {
+  it("선택한 영역의 모든 문제를 중복 없이 섞어 돌려준다", () => {
+    const deck = buildEndlessDeck(QUESTIONS, "spacing", () => 0.3);
+    const expected = QUESTIONS.filter((q) => q.category === "spacing");
+    expect(deck).toHaveLength(expected.length);
+    expect(new Set(deck.map((q) => q.id)).size).toBe(expected.length);
+    expect(deck.every((q) => q.category === "spacing")).toBe(true);
   });
 });

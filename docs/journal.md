@@ -28,3 +28,7 @@
 - 콘솔 설정 완료: Supabase URL Configuration, Vercel 환경 변수 2개·재배포, Google Cloud OAuth Web 클라이언트(`hankkeut`) 생성 및 Supabase Google Provider 활성화 완료. 배포 사이트에 "기록 지키기" 카드 노출 확인.
 - 앱 이름을 표준국어대사전 띄어쓰기 기준 `한 끗`으로 확정(`src/lib/brand.ts`)하고 `/privacy` 개인정보처리방침 페이지 추가(홈 하단·계정 카드 연결). Google Auth Platform Branding(`한 끗`, `/privacy`) 갱신 및 `Publish app`(`In production`) 완료, 실서비스 반영 확인.
 - 제품 마일스톤 SemVer 버저닝 규칙(ADR 0009), `CHANGELOG.md`, 앱 내 `/changelog` 버전 노트 페이지와 홈 하단 링크(`v0.1.0`) 추가 및 일치 검증 테스트 추가.
+- `v0.2.0`: 학습 1회 3문제 조정 및 영역 선택(전체/맞춤법/띄어쓰기/어휘, 마지막 선택 기억) 구현(ADR 0010), 홈 상단 새 버전 안내 배너(`UpdateBanner`) 추가.
+- `v0.3.0`: 해설 문법 용어 24개 사전(`src/data/glossary.ts`)과 점선 밑줄 터치 풀이(`GlossaryText`) 추가.
+- `v0.4.0`: 즐겨찾기(담아두기, `src/lib/bookmarks.ts`) 및 영역별 모아보기·복습이 가능한 '내 단어장'(`Wordbook`) 추가.
+- `v0.5.0`: 틀릴 때까지 연속 정답 최고 기록을 세우는 '끝까지 도전' 모드(`EndlessQuiz`)와 홈 오늘 남은 복습 수·영역별 진행률·잔디 단계 안내 추가.

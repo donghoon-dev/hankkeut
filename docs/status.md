@@ -7,14 +7,14 @@
 | 항목 | 상태 |
 |---|---|
 | 배포 | https://hankkeut-gules.vercel.app/ (main push → Vercel 자동 배포) |
-| 버전 | `v0.1.0` — 제품 마일스톤 SemVer, `/changelog` · `CHANGELOG.md` ([ADR 0009](adr/0009-versioning-and-changelog.md)) |
+| 버전 | `v0.5.0` — 제품 마일스톤 SemVer, `/changelog` · `CHANGELOG.md` · 홈 새 버전 배너 ([ADR 0009](adr/0009-versioning-and-changelog.md)) |
 | 저장소 | https://github.com/donghoon-dev/hankkeut |
 | 문제 | 197개 (맞춤법 76, 띄어쓰기 59, 어휘 62). 2026-11-29 추가분 119개는 원문 대조 검수를 거침 |
-| 복습 | Leitner 상자 9단계(1~180일), 영역마다 하루 새 문제 1개 보장, 틀린 문제 한 번 더 ([learning-design.md](product/learning-design.md)) |
-| 화면·접근성 | 밝은·어두운 모드 WCAG AA 통과, 뒤로 가기 확인, 320px 해설 스크롤, 44px 터치 영역, 띄어쓰기 교정 기호(`∨`/`‿`), 조항 바로가기 링크 완료 ([design.md](product/design.md)) |
+| 학습·복습 | 학습 1회 = 3문제(약 1분), 영역 선택(`전체`/`맞춤법`/`띄어쓰기`/`어휘`, [ADR 0010](adr/0010-three-question-set-and-scope.md)), 라이트너 상자 9단계(1~180일), 새 문제 최소 1개 보장, 끝까지 도전 모드 ([learning-design.md](product/learning-design.md)) |
+| 화면·접근성 | 밝은·어두운 모드 WCAG AA 통과, 뒤로 가기 확인, 320px 해설 스크롤, 44px 터치 영역, 띄어쓰기 교정 기호(`∨`/`‿`), 조항 바로가기 링크, 문법 용어 24개 터치 풀이(`GlossaryText`), 내 단어장(`Wordbook`) 완료 ([design.md](product/design.md)) |
 | 신고 | 해설 아래 링크 → GitHub 이슈, 라벨 `report` ([ADR 0007](adr/0007-report-via-github-issues.md)) |
 | 로그인 | 코드·콘솔·Google OAuth 프로덕션 게시(`In production`) 완료, `/privacy` 반영. 실기기(PC·아이폰 PWA) 로그인 동작 확인만 남음 ([ADR 0008](adr/0008-optional-login-supabase.md)) |
-| 확인 | `npm test` 48개, `npm run lint`, `npm run content:check`, `npm run build` 통과 |
+| 확인 | `npm test` 57개, `npm run lint`, `npm run content:check`, `npm run build` 통과 |
 
 ## 사람이 해야 하는 일 (콘솔)
 
@@ -31,20 +31,17 @@
 
 ## 다음 작업 (우선순위 순)
 
-1. **학습 1회 3문제 조정 + 영역 선택** (`v0.2.0` 예정): 기본 6문제 → 3문제, 홈에서 전체(섞어서)/맞춤법/띄어쓰기/어휘 선택.
-2. **문법 용어 터치 풀이**: 해설·팁 속 `체언`, `의존 명사`, `보조 용언` 등에 점선 밑줄 → 탭 시 쉬운 뜻과 예문 표시.
-3. **즐겨찾기(담아두기) & 나만의 단어장**: 해설·결과에서 담아두기, 영역별 모아보기·복습, 로그인 시 Supabase 동기화(스키마 논의 후 진행).
-4. **끝까지 도전 모드 + 매일 더 풀 동기부여**: 틀릴 때까지 계속 풀고 최고 기록 세우기, 홈에 오늘 남은 복습 수·영역별 진행률·잔디 단계 안내.
-5. **전체 오답률 표시 + 출제 우선순위 자동 조정**: 문제별 오답률 표시, 정답률 높은 쉬운 문제 하향·즐겨찾기 많은 문제 상향(백엔드 집계 설계 논의 후 진행).
-6. **병행/상시**: 실기기(PC·아이폰 PWA) Google 로그인 동작 확인(안 되면 이메일 6자리 코드 검토, ADR 0008), [batch-workflow.md](content/batch-workflow.md)로 문제 늘리기, Pretendard 글꼴 self-host 검토.
+1. **6단계 — 단어장 서버 동기화 + 전체 오답률 표시 + 난이도/인기 기반 출제 우선순위 자동 조정** (`v0.6.0` 예정): 백엔드 스키마·집계 방식 결정 후 `0002` SQL 마이그레이션과 클라이언트 연동 진행.
+2. **병행/상시**: 실기기(PC·아이폰 PWA) Google 로그인 동작 확인(안 되면 이메일 6자리 코드 검토, ADR 0008), [batch-workflow.md](content/batch-workflow.md)로 문제 늘리기, Pretendard 글꼴 self-host 검토.
 
 열린 결정은 [docs/README.md "결정 필요"](README.md#결정-필요-열려-있는-질문).
 
 ## 알아 두면 좋은 것
 
 - 학습 기록은 기기 `localStorage`의 `hankkeut:journal`(답 이벤트 + 기준점 + `userId`). 예전 키 `hankkeut:progress`는 첫 실행 때 기준점으로 옮기고 지우지 않는다. 구조를 바꾸면 `src/lib/journal.ts`의 `parseJournal`과 테스트를 함께 고친다.
+- 기기 전용 설정·보조 저장 키: `hankkeut:scope`(마지막 학습 영역), `hankkeut:seen-version`(확인한 버전 노트), `hankkeut:bookmarks`(내 단어장, 추후 Supabase 동기화 대상), `hankkeut:endless-best`(끝까지 도전 영역별 최고 기록).
 - 계정 전환 시 이전 계정의 기록과 이벤트 UUID가 섞이지 않도록 `forUser()`가 `userId`가 다르면 로컬 저널을 새로 시작한다([ADR 0008](adr/0008-optional-login-supabase.md)).
 - 서비스 워커(`public/sw.js`, 현재 `v2`)는 `res.ok` 정상 응답만 캐시하고, 첫 방문 직후 `RegisterServiceWorker`가 `WARM_URLS` 메시지로 `/_next/static/` 자산을 미리 채운다([ADR 0004](adr/0004-pwa.md)).
 - 출처 링크(`src/data/refs.ts`)는 국립국어원 원문 HTML에서 추출한 `#a번호` 앵커를 자동으로 붙인다. 새 조항을 추가할 때 `src/data/refs.test.ts`가 앵커 누락을 잡는다.
-- 문제 id는 절대 바꾸지 않는다. 기기마다 복습 기록이 id에 묶여 있다.
+- 문제 id는 절대 바꾸지 않는다. 기기마다 복습 기록과 단어장이 id에 묶여 있다.
 - `AGENTS.md`의 Next.js 안내 블록은 `next dev`가 다시 써 넣는다. 지우지 않는다.

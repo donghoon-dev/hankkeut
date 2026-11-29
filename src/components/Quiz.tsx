@@ -2,10 +2,13 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CATEGORY_LABEL, type Question } from "@/data/types";
+import { toggleBookmark, useBookmarks } from "@/lib/bookmarks";
 import type { Answer } from "@/lib/progress";
 import { reportUrl } from "@/lib/report";
 import { shuffleOptions } from "@/lib/session";
 import { spacingDiff } from "@/lib/text";
+import { GlossaryText } from "./GlossaryText";
+import { StarIcon } from "./Wordbook";
 
 /** 문제 한 칸. retry는 틀린 문제를 학습 끝에 한 번 더 푸는 것이라 기록에 남지 않는다. */
 interface Item {
@@ -49,7 +52,7 @@ export function Quiz({
   const isLast = atEnd && !addsRetry;
   const answer = answers.find((a) => a.id === q.id);
 
-  // 본 학습(6문제)과 재풀이 진행률을 따로 계산해 100%에서 막대가 줄어들지 않게 한다.
+  // 본 학습과 재풀이 진행률을 따로 계산해 100%에서 막대가 줄어들지 않게 한다.
   const mainCount = set.length;
   const retryCount = items.length - mainCount;
   const stepIndex = retry ? index - mainCount : index;
@@ -264,7 +267,7 @@ export function Quiz({
 }
 
 /** 띄어쓰기 문제에서 답을 고른 뒤 보기 간 띄어쓰기 차이를 교정 기호(∨/‿)로 드러낸다. */
-function SpacingOption({ text, allOptions }: { text: string; allOptions: string[] }) {
+export function SpacingOption({ text, allOptions }: { text: string; allOptions: string[] }) {
   const parts = spacingDiff(text, allOptions);
   if (!parts) return text;
   return (
@@ -295,7 +298,7 @@ function SpacingOption({ text, allOptions }: { text: string; allOptions: string[
 }
 
 /** "___" 를 빈칸으로 그리고, 답한 뒤에는 정답으로 채운다. 빈칸이 여럿이면 정답을 " / " 로 나눠 채운다. */
-function Prompt({ text, fill }: { text: string; fill: string | null }) {
+export function Prompt({ text, fill }: { text: string; fill: string | null }) {
   const parts = text.split("___");
   const fills = fill?.split(" / ") ?? [];
   return (
@@ -325,30 +328,48 @@ interface FeedbackProps {
   onUnsure: () => void;
 }
 
-function Feedback({ ref, q, correct, chosen, unsure, onUnsure }: FeedbackProps) {
+export function Feedback({ ref, q, correct, chosen, unsure, onUnsure }: FeedbackProps) {
+  const bookmarks = useBookmarks();
+  const saved = Boolean(bookmarks.items[q.id]);
+
   return (
     <section
       ref={ref}
       className="animate-rise mt-6 scroll-mb-32 rounded-3xl bg-surface p-5 shadow-[0_1px_0_var(--line)]"
     >
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <p className={`font-semibold ${correct ? "text-good" : "text-bad"}`}>
           {correct ? "정답이에요" : `정답은 '${q.options[q.answer]}'`}
         </p>
-        {unsure !== null && (
+        <div className="flex items-center gap-1.5">
           <button
-            onClick={onUnsure}
-            aria-pressed={unsure}
-            className={`min-h-11 shrink-0 rounded-full border px-3.5 text-[13px] transition ${
-              unsure ? "border-accent bg-accent-soft text-accent" : "border-line text-muted hover:border-accent/50"
+            type="button"
+            onClick={() => toggleBookmark(q.id)}
+            aria-pressed={saved}
+            aria-label={saved ? "단어장에서 빼기" : "단어장에 담기"}
+            className={`inline-flex min-h-11 shrink-0 items-center gap-1 rounded-full border px-3 text-[13px] transition ${
+              saved ? "border-accent bg-accent-soft text-accent" : "border-line text-muted hover:border-accent/50"
             }`}
           >
-            {unsure ? "헷갈렸어요 ✓" : "헷갈렸어요"}
+            <StarIcon filled={saved} />
+            <span>{saved ? "담음" : "담기"}</span>
           </button>
-        )}
+          {unsure !== null && (
+            <button
+              type="button"
+              onClick={onUnsure}
+              aria-pressed={unsure}
+              className={`min-h-11 shrink-0 rounded-full border px-3.5 text-[13px] transition ${
+                unsure ? "border-accent bg-accent-soft text-accent" : "border-line text-muted hover:border-accent/50"
+              }`}
+            >
+              {unsure ? "헷갈렸어요 ✓" : "헷갈렸어요"}
+            </button>
+          )}
+        </div>
       </div>
       {unsure && <p className="mt-1 text-[13px] text-muted">곧 다시 나와요.</p>}
-      <p className="mt-2 text-[15px] leading-relaxed">{q.explanation}</p>
+      <GlossaryText key={q.id} text={q.explanation} className="mt-2 text-[15px] leading-relaxed" />
 
       {q.words && (
         <dl className="mt-4 space-y-2.5 border-t border-line pt-4">
