@@ -40,3 +40,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# content drafts (작업 중 파일). 검수 기록은 docs/reviews/content/로 옮긴다
+/content/drafts/*
+!/content/drafts/README.md

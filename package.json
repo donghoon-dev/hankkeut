@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "content:check": "node scripts/validate-content.mts"
+    "content:check": "node scripts/validate-content.mts",
+    "content:merge": "node scripts/merge-drafts.mts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.2",

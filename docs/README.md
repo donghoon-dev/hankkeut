@@ -11,6 +11,8 @@
 | [product/learning-design.md](product/learning-design.md) | 학습 1회 구성, 복습 방식, 동기부여(잔디·연속 학습) |
 | [product/design.md](product/design.md) | 디자인 원칙, 색과 글꼴, 마찰 줄이기 체크리스트 |
 | [content/style-guide.md](content/style-guide.md) | 문제 작성 규칙. 출처, 뜻, 예문 기준 |
+| [status.md](status.md) | **지금 상태, 사람이 할 일, 다음 작업.** 새로 이어받으면 여기부터 |
+| [content/batch-workflow.md](content/batch-workflow.md) | 문제 여러 개 추가: 초안 → 원문 대조 검수 → 합치기 |
 | [content/pipeline.md](content/pipeline.md) | 콘텐츠를 계속 늘리고 고치는 파이프라인 설계 |
 | [adr/](adr/README.md) | 의사결정 기록(Architecture Decision Record, ADR). 개발·비즈니스 결정 모두 |
 | [reviews/](reviews/2026-11-29-first-review.md) | 외부 시선 리뷰 결과와 우선순위 |
