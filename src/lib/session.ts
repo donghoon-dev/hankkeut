@@ -2,7 +2,7 @@ import type { Category, Question } from "@/data/types";
 import type { DateKey } from "./date";
 import type { Progress } from "./progress";
 
-/** 한 판 구성: 영역별 2문제씩, 총 6문제. (docs/product/learning-design.md) */
+/** 학습 1회 구성: 영역별 2문제씩, 총 6문제. (docs/product/learning-design.md) */
 export const PER_CATEGORY = 2;
 export const CATEGORIES: Category[] = ["spelling", "spacing", "vocab"];
 

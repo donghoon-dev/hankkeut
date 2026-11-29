@@ -37,7 +37,7 @@ describe("recordSet", () => {
     expect(p.cards.b).toMatchObject({ box: 1, due: "2026-12-01" });
     expect(p.days["2026-11-29"]).toEqual({ sets: 1, correct: 1, total: 2 });
   });
-  it("같은 날 두 판 하면 판 수가 쌓인다", () => {
+  it("같은 날 두 번 학습하면 횟수가 쌓인다", () => {
     let p = recordSet(emptyProgress(), [{ id: "a", correct: true }], "2026-11-29");
     p = recordSet(p, [{ id: "a", correct: true }], "2026-11-29");
     expect(p.days["2026-11-29"].sets).toBe(2);

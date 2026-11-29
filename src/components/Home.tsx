@@ -15,7 +15,7 @@ export function Home({ progress, onStart }: { progress: Progress; onStart: () =>
   const { correct, total, learned } = totals(progress);
 
   const status = doneToday
-    ? "오늘의 한 판 완료. 내일 또 만나요."
+    ? "오늘의 학습 완료. 내일 또 만나요."
     : current > 0
       ? `오늘 하면 ${current + 1}일째예요.`
       : "오늘부터 시작해 볼까요?";
@@ -69,7 +69,7 @@ export function Home({ progress, onStart }: { progress: Progress; onStart: () =>
           onClick={onStart}
           className="mx-auto block w-full max-w-md rounded-2xl bg-accent py-4 text-[17px] font-semibold text-accent-ink shadow-lg shadow-accent/20 transition active:scale-[0.98]"
         >
-          {doneToday ? "한 판 더 하기" : "오늘의 한 판 시작"}
+          {doneToday ? "한 번 더 학습하기" : "오늘의 학습 시작"}
           <span className="ml-2 text-sm font-normal opacity-80">6문제 · 약 2분</span>
         </button>
       </div>

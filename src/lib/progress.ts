@@ -35,7 +35,7 @@ export interface Answer {
   correct: boolean;
 }
 
-/** 한 판을 마쳤을 때 기록을 갱신한다. 원본은 건드리지 않는다. */
+/** 학습 1회(6문제)를 마쳤을 때 기록을 갱신한다. 원본은 건드리지 않는다. */
 export function recordSet(p: Progress, answers: Answer[], day: DateKey): Progress {
   const cards = { ...p.cards };
   for (const { id, correct } of answers) {

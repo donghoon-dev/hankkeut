@@ -26,7 +26,7 @@ export function Result({ progress, set, answers, day, onHome, onAgain }: Props) 
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col px-5 pt-[max(env(safe-area-inset-top),1.25rem)] pb-44">
       <section className="mt-10 text-center">
-        <p className="text-sm text-muted">{firstToday ? "오늘의 한 판 완료" : "한 판 더 완료"}</p>
+        <p className="text-sm text-muted">{firstToday ? "오늘의 학습 완료" : "추가 학습 완료"}</p>
         <p className="animate-pop mt-3 font-serif text-7xl font-bold tabular-nums text-accent">
           {current}
           <span className="ml-1 text-2xl text-ink">일째</span>
@@ -67,7 +67,7 @@ export function Result({ progress, set, answers, day, onHome, onAgain }: Props) 
             확인
           </button>
           <button onClick={onAgain} className="w-full rounded-2xl py-3 text-[15px] text-muted transition hover:text-ink">
-            한 판 더 하기
+            한 번 더 학습하기
           </button>
         </div>
       </div>

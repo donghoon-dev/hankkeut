@@ -10,7 +10,7 @@ const LEVEL_BG = [
 
 function label(cell: GrassCell) {
   const [, m, d] = cell.day.split("-").map(Number);
-  return cell.sets ? `${m}월 ${d}일 · ${cell.sets}판` : `${m}월 ${d}일 · 쉬었어요`;
+  return cell.sets ? `${m}월 ${d}일 · ${cell.sets}회 학습` : `${m}월 ${d}일 · 쉬었어요`;
 }
 
 export function Grass({ columns, highlight }: { columns: GrassCell[][]; highlight?: string }) {
