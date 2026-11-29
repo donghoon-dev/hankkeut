@@ -13,13 +13,14 @@
 | [content/style-guide.md](content/style-guide.md) | 문제 작성 규칙. 출처, 뜻, 예문 기준 |
 | [content/pipeline.md](content/pipeline.md) | 콘텐츠를 계속 늘리고 고치는 파이프라인 설계 |
 | [adr/](adr/README.md) | 의사결정 기록(Architecture Decision Record, ADR). 개발·비즈니스 결정 모두 |
+| [reviews/](reviews/2026-11-29-first-review.md) | 외부 시선 리뷰 결과와 우선순위 |
 | [journal.md](journal.md) | 날짜별 진행 기록 |
 
 ## 결정 필요 (열려 있는 질문)
 
 결정하면 ADR로 옮기고 여기서 지운다.
 
-1. **이름**: 작업명 "한끗". 후보는 [naming.md](product/naming.md).
+1. **이름**: "한끗"으로 GitHub 저장소(`donghoon-dev/hankkeut`)를 만들었다. 화면 이름까지 확정하면 ADR로 옮긴다. 후보는 [naming.md](product/naming.md).
 2. **로그인·기기 간 동기화를 언제 넣을지**: 지금은 기기 저장만. [ADR 0002](adr/0002-local-first-no-login.md)
 3. **익명 사용 신호 수집**: 문제별 정답률을 모아야 어려운·잘못된 문제를 찾는다. 서버 저장소가 필요하다. [pipeline.md](content/pipeline.md) 4단계
 4. **LLM 초안 생성 도입 여부와 비용 상한**: [pipeline.md](content/pipeline.md) 1단계
