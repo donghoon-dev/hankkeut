@@ -28,6 +28,9 @@ export interface Progress {
 /** 상자별 복습 간격(일). 틀리면 0번 상자로 돌아가 내일 다시 나온다. */
 export const INTERVALS = [1, 2, 4, 7, 15, 30];
 
+/** 처음 본 문제를 맞히면 바로 이 상자로 간다(4일 뒤). 이미 아는 문제를 이틀 만에 다시 풀지 않게. */
+export const FIRST_CORRECT_BOX = 2;
+
 export const emptyProgress = (): Progress => ({ version: 1, cards: {}, days: {} });
 
 export interface Answer {
@@ -40,10 +43,23 @@ export function recordSet(p: Progress, answers: Answer[], day: DateKey): Progres
   const cards = { ...p.cards };
   for (const { id, correct } of answers) {
     const prev = cards[id];
-    const box = correct ? Math.min((prev?.box ?? 0) + 1, INTERVALS.length - 1) : 0;
+    // 복습일 전에 다시 푼 문제(같은 날 '한 번 더' 등)는 맞혀도 상자를 올리지 않는다.
+    const early = prev !== undefined && prev.due > day;
+    let box: number;
+    let due: DateKey;
+    if (!correct) {
+      box = 0;
+      due = addDays(day, INTERVALS[0]);
+    } else if (early) {
+      box = prev.box;
+      due = prev.due;
+    } else {
+      box = prev ? Math.min(prev.box + 1, INTERVALS.length - 1) : FIRST_CORRECT_BOX;
+      due = addDays(day, INTERVALS[box]);
+    }
     cards[id] = {
       box,
-      due: addDays(day, INTERVALS[box]),
+      due,
       seen: (prev?.seen ?? 0) + 1,
       correct: (prev?.correct ?? 0) + (correct ? 1 : 0),
     };
