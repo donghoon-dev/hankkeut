@@ -21,3 +21,4 @@
 | [0006](0006-official-sources-only.md) | 출처는 국립국어원 자료만 | 제품 | 채택 |
 | [0007](0007-report-via-github-issues.md) | 문제 신고는 GitHub 이슈로 받는다 | 개발·제품 | 채택 |
 | [0008](0008-optional-login-supabase.md) | 선택형 로그인: Supabase + Google, 답 기록 동기화 | 개발·제품 | 채택 |
+| [0009](0009-versioning-and-changelog.md) | 제품 마일스톤 기반 버저닝(SemVer)과 버전 노트 | 개발·제품 | 채택 |

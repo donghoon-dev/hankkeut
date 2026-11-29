@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CURRENT_VERSION } from "@/data/changelog";
 import { QUESTION_BY_ID, QUESTIONS } from "@/data/questions";
 import { APP_NAME, APP_TAGLINE } from "@/lib/brand";
 import { grass, longestStreak, streak, totals, type Progress } from "@/lib/progress";
@@ -68,7 +69,14 @@ export function Home({ progress, onStart }: { progress: Progress; onStart: () =>
           <br />
           「표준국어대사전」 출처를 붙였어요.
         </p>
-        <p className="mt-2">
+        <p className="mt-2 flex items-center justify-center gap-1">
+          <Link
+            href="/changelog"
+            className="inline-flex min-h-11 items-center px-2 tabular-nums underline underline-offset-4 transition hover:text-ink"
+          >
+            v{CURRENT_VERSION} 버전 노트
+          </Link>
+          <span aria-hidden>·</span>
           <Link
             href="/privacy"
             className="inline-flex min-h-11 items-center px-2 underline underline-offset-4 transition hover:text-ink"

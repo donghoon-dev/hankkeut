@@ -27,3 +27,4 @@
 - 출처 조항 바로가기: 국립국어원 원문 HTML에서 「한글 맞춤법」 제1~57항과 「표준어 사정 원칙」 제1~26항의 `#a번호` 앵커를 추출해 `src/data/refs.ts`에 연결하고 전체 문항 테스트 추가.
 - 콘솔 설정 완료: Supabase URL Configuration, Vercel 환경 변수 2개·재배포, Google Cloud OAuth Web 클라이언트(`hankkeut`) 생성 및 Supabase Google Provider 활성화 완료. 배포 사이트에 "기록 지키기" 카드 노출 확인.
 - 앱 이름을 표준국어대사전 띄어쓰기 기준 `한 끗`으로 확정(`src/lib/brand.ts`)하고 `/privacy` 개인정보처리방침 페이지 추가(홈 하단·계정 카드 연결). Google Auth Platform Branding(`한 끗`, `/privacy`) 갱신 및 `Publish app`(`In production`) 완료, 실서비스 반영 확인.
+- 제품 마일스톤 SemVer 버저닝 규칙(ADR 0009), `CHANGELOG.md`, 앱 내 `/changelog` 버전 노트 페이지와 홈 하단 링크(`v0.1.0`) 추가 및 일치 검증 테스트 추가.

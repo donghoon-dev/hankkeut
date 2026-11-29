@@ -7,13 +7,14 @@
 | 항목 | 상태 |
 |---|---|
 | 배포 | https://hankkeut-gules.vercel.app/ (main push → Vercel 자동 배포) |
+| 버전 | `v0.1.0` — 제품 마일스톤 SemVer, `/changelog` · `CHANGELOG.md` ([ADR 0009](adr/0009-versioning-and-changelog.md)) |
 | 저장소 | https://github.com/donghoon-dev/hankkeut |
 | 문제 | 197개 (맞춤법 76, 띄어쓰기 59, 어휘 62). 2026-11-29 추가분 119개는 원문 대조 검수를 거침 |
 | 복습 | Leitner 상자 9단계(1~180일), 영역마다 하루 새 문제 1개 보장, 틀린 문제 한 번 더 ([learning-design.md](product/learning-design.md)) |
 | 화면·접근성 | 밝은·어두운 모드 WCAG AA 통과, 뒤로 가기 확인, 320px 해설 스크롤, 44px 터치 영역, 띄어쓰기 교정 기호(`∨`/`‿`), 조항 바로가기 링크 완료 ([design.md](product/design.md)) |
 | 신고 | 해설 아래 링크 → GitHub 이슈, 라벨 `report` ([ADR 0007](adr/0007-report-via-github-issues.md)) |
 | 로그인 | 코드·콘솔·Google OAuth 프로덕션 게시(`In production`) 완료, `/privacy` 반영. 실기기(PC·아이폰 PWA) 로그인 동작 확인만 남음 ([ADR 0008](adr/0008-optional-login-supabase.md)) |
-| 확인 | `npm test` 46개, `npm run lint`, `npm run content:check`, `npm run build` 통과 |
+| 확인 | `npm test` 48개, `npm run lint`, `npm run content:check`, `npm run build` 통과 |
 
 ## 사람이 해야 하는 일 (콘솔)
 
@@ -30,9 +31,12 @@
 
 ## 다음 작업 (우선순위 순)
 
-1. **로그인 실제 확인**: 실서비스(`https://hankkeut-gules.vercel.app/`)에서 Google 로그인 → 기존 기록이 올라가는지 → 다른 기기에서 보이는지 → 앱 복귀 시 자동 동기화되는지 확인한다. 특히 아이폰 홈 화면 앱(PWA)에서 Google 로그인 후 앱으로 돌아오는지 확인한다. 안 되면 이메일 6자리 코드 로그인을 검토한다(ADR 0008 "확인 필요").
-2. **문제 더 늘리기**: [batch-workflow.md](content/batch-workflow.md) 순서로. 지금 양이면 하루 1회 기준 맞춤법이 약 6~10주 분량.
-3. **남은 화면·품질 다듬기** (선택): 문법 용어(의존 명사, 보조 용언 등) 한 줄 풀이, Pretendard 글꼴 self-host 검토(오프라인 일관성), [첫 리뷰](reviews/2026-11-29-first-review.md) 잔여 항목.
+1. **학습 1회 3문제 조정 + 영역 선택** (`v0.2.0` 예정): 기본 6문제 → 3문제, 홈에서 전체(섞어서)/맞춤법/띄어쓰기/어휘 선택.
+2. **문법 용어 터치 풀이**: 해설·팁 속 `체언`, `의존 명사`, `보조 용언` 등에 점선 밑줄 → 탭 시 쉬운 뜻과 예문 표시.
+3. **즐겨찾기(담아두기) & 나만의 단어장**: 해설·결과에서 담아두기, 영역별 모아보기·복습, 로그인 시 Supabase 동기화(스키마 논의 후 진행).
+4. **끝까지 도전 모드 + 매일 더 풀 동기부여**: 틀릴 때까지 계속 풀고 최고 기록 세우기, 홈에 오늘 남은 복습 수·영역별 진행률·잔디 단계 안내.
+5. **전체 오답률 표시 + 출제 우선순위 자동 조정**: 문제별 오답률 표시, 정답률 높은 쉬운 문제 하향·즐겨찾기 많은 문제 상향(백엔드 집계 설계 논의 후 진행).
+6. **병행/상시**: 실기기(PC·아이폰 PWA) Google 로그인 동작 확인(안 되면 이메일 6자리 코드 검토, ADR 0008), [batch-workflow.md](content/batch-workflow.md)로 문제 늘리기, Pretendard 글꼴 self-host 검토.
 
 열린 결정은 [docs/README.md "결정 필요"](README.md#결정-필요-열려-있는-질문).
 
