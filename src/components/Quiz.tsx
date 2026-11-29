@@ -3,6 +3,14 @@
 import { useCallback, useEffect, useState } from "react";
 import { CATEGORY_LABEL, type Question } from "@/data/types";
 import type { Answer } from "@/lib/progress";
+import { reportUrl } from "@/lib/report";
+import { shuffleOptions } from "@/lib/session";
+
+/** 문제 한 칸. retry는 틀린 문제를 학습 끝에 한 번 더 푸는 것이라 기록에 남지 않는다. */
+interface Item {
+  q: Question;
+  retry: boolean;
+}
 
 interface Props {
   set: Question[];
@@ -11,21 +19,30 @@ interface Props {
 }
 
 export function Quiz({ set, onFinish, onQuit }: Props) {
+  const [items, setItems] = useState<Item[]>(() => set.map((q) => ({ q, retry: false })));
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
   const [answers, setAnswers] = useState<Answer[]>([]);
-  const q = set[index];
+  const { q, retry } = items[index];
   const answered = selected !== null;
-  const isLast = index === set.length - 1;
+  const atEnd = index === items.length - 1;
+  // 첫 바퀴가 끝날 때 틀린 문제가 있으면 한 번 더 푼다 (Anki의 "1분 뒤 다시").
+  const wrongIds = answers.filter((a) => !a.correct).map((a) => a.id);
+  const addsRetry = atEnd && !retry && wrongIds.length > 0;
+  const isLast = atEnd && !addsRetry;
+  const answer = answers.find((a) => a.id === q.id);
 
   const choose = useCallback(
     (i: number) => {
       if (selected !== null || i >= q.options.length) return;
       setSelected(i);
-      setAnswers((a) => [...a, { id: q.id, correct: i === q.answer }]);
+      if (!retry) setAnswers((a) => [...a, { id: q.id, correct: i === q.answer }]);
     },
-    [q, selected],
+    [q, retry, selected],
   );
+
+  const toggleUnsure = () =>
+    setAnswers((list) => list.map((a) => (a.id === q.id ? { ...a, unsure: !a.unsure } : a)));
 
   const next = useCallback(() => {
     if (selected === null) return;
@@ -33,10 +50,14 @@ export function Quiz({ set, onFinish, onQuit }: Props) {
       onFinish(answers);
       return;
     }
+    if (addsRetry) {
+      const again = set.filter((x) => wrongIds.includes(x.id));
+      setItems((list) => [...list, ...again.map((x) => ({ q: shuffleOptions(x), retry: true }))]);
+    }
     setIndex((i) => i + 1);
     setSelected(null);
     window.scrollTo({ top: 0 });
-  }, [answers, isLast, onFinish, selected]);
+  }, [addsRetry, answers, isLast, onFinish, selected, set, wrongIds]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -69,18 +90,25 @@ export function Quiz({ set, onFinish, onQuit }: Props) {
         <div className="h-2 flex-1 overflow-hidden rounded-full bg-line" aria-hidden>
           <div
             className="h-full rounded-full bg-accent transition-[width] duration-500 ease-out"
-            style={{ width: `${((index + (answered ? 1 : 0)) / set.length) * 100}%` }}
+            style={{ width: `${((index + (answered ? 1 : 0)) / items.length) * 100}%` }}
           />
         </div>
         <span className="w-9 text-right text-xs tabular-nums text-muted">
-          {index + 1}/{set.length}
+          {index + 1}/{items.length}
         </span>
       </div>
 
-      <div key={q.id} className="animate-rise">
-        <span className="mt-4 inline-block rounded-full bg-accent-soft px-3 py-1 text-xs font-medium text-accent">
-          {CATEGORY_LABEL[q.category]}
-        </span>
+      <div key={`${q.id}-${retry}`} className="animate-rise">
+        <div className="mt-4 flex flex-wrap gap-1.5">
+          <span className="rounded-full bg-accent-soft px-3 py-1 text-xs font-medium text-accent">
+            {CATEGORY_LABEL[q.category]}
+          </span>
+          {retry && (
+            <span className="rounded-full bg-surface px-3 py-1 text-xs font-medium text-muted">
+              한 번 더
+            </span>
+          )}
+        </div>
         <h2 className="mt-4 font-serif text-[22px] leading-[1.6]">
           <Prompt text={q.prompt} fill={answered ? q.options[q.answer] : null} />
         </h2>
@@ -122,7 +150,15 @@ export function Quiz({ set, onFinish, onQuit }: Props) {
           })}
         </div>
 
-        {answered && <Feedback q={q} correct={correct} />}
+        {answered && (
+          <Feedback
+            q={q}
+            correct={correct}
+            chosen={q.options[selected]}
+            unsure={!retry && correct ? Boolean(answer?.unsure) : null}
+            onUnsure={toggleUnsure}
+          />
+        )}
       </div>
 
       {answered && (
@@ -132,7 +168,7 @@ export function Quiz({ set, onFinish, onQuit }: Props) {
             autoFocus
             className="animate-rise mx-auto block w-full max-w-md rounded-2xl bg-ink py-4 text-[17px] font-semibold text-bg transition active:scale-[0.98]"
           >
-            {isLast ? "결과 보기" : "다음"}
+            {isLast ? "결과 보기" : addsRetry ? "틀린 문제 한 번 더" : "다음"}
           </button>
         </div>
       )}
@@ -161,12 +197,35 @@ function Prompt({ text, fill }: { text: string; fill: string | null }) {
   );
 }
 
-function Feedback({ q, correct }: { q: Question; correct: boolean }) {
+interface FeedbackProps {
+  q: Question;
+  correct: boolean;
+  chosen: string;
+  /** null이면 "헷갈렸어요"를 보여 주지 않는다(틀렸거나 다시 푸는 문제). */
+  unsure: boolean | null;
+  onUnsure: () => void;
+}
+
+function Feedback({ q, correct, chosen, unsure, onUnsure }: FeedbackProps) {
   return (
     <section className="animate-rise mt-6 rounded-3xl bg-surface p-5 shadow-[0_1px_0_var(--line)]" aria-live="polite">
-      <p className={`font-semibold ${correct ? "text-good" : "text-bad"}`}>
-        {correct ? "정답이에요" : `정답은 '${q.options[q.answer]}'`}
-      </p>
+      <div className="flex items-start justify-between gap-3">
+        <p className={`pt-1.5 font-semibold ${correct ? "text-good" : "text-bad"}`}>
+          {correct ? "정답이에요" : `정답은 '${q.options[q.answer]}'`}
+        </p>
+        {unsure !== null && (
+          <button
+            onClick={onUnsure}
+            aria-pressed={unsure}
+            className={`min-h-9 shrink-0 rounded-full border px-3 text-[13px] transition ${
+              unsure ? "border-accent bg-accent-soft text-accent" : "border-line text-muted hover:border-accent/50"
+            }`}
+          >
+            {unsure ? "헷갈렸어요 ✓" : "헷갈렸어요"}
+          </button>
+        )}
+      </div>
+      {unsure && <p className="mt-1 text-[13px] text-muted">곧 다시 나와요.</p>}
       <p className="mt-2 text-[15px] leading-relaxed">{q.explanation}</p>
 
       {q.words && (
@@ -212,6 +271,18 @@ function Feedback({ q, correct }: { q: Question; correct: boolean }) {
           ))}
         </ul>
       </div>
+
+      <p className="mt-5 border-t border-line pt-4 text-[13px] text-muted">
+        답이나 해설이 이상한가요?{" "}
+        <a
+          href={reportUrl(q, chosen)}
+          target="_blank"
+          rel="noreferrer"
+          className="font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-accent"
+        >
+          이 문제 신고하기
+        </a>
+      </p>
     </section>
   );
 }

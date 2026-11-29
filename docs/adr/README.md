@@ -19,3 +19,4 @@
 | [0004](0004-pwa.md) | 앱 설치는 PWA로 | 개발·제품 | 채택 |
 | [0005](0005-daily-set-format.md) | 하루 학습 1회 = 영역별 2문제, 총 6문제 | 제품 | 채택 |
 | [0006](0006-official-sources-only.md) | 출처는 국립국어원 자료만 | 제품 | 채택 |
+| [0007](0007-report-via-github-issues.md) | 문제 신고는 GitHub 이슈로 받는다 | 개발·제품 | 채택 |
