@@ -151,31 +151,13 @@ export function totals(p: Progress) {
   return { correct, total, learned: Object.keys(p.cards).length };
 }
 
-// ---- 저장소 ----
+// ---- 저장 형식 ----
 
-const KEY = "hankkeut:progress";
-
+/** 저장된 Progress를 읽는다. 저장은 journal.ts가 맡는다. */
 export function migrate(raw: unknown): Progress {
   if (raw && typeof raw === "object" && (raw as Progress).version === 1) {
     const p = raw as Progress;
     return { version: 1, cards: p.cards ?? {}, days: p.days ?? {} };
   }
   return emptyProgress();
-}
-
-export function loadProgress(): Progress {
-  try {
-    const text = localStorage.getItem(KEY);
-    return text ? migrate(JSON.parse(text)) : emptyProgress();
-  } catch {
-    return emptyProgress();
-  }
-}
-
-export function saveProgress(p: Progress) {
-  try {
-    localStorage.setItem(KEY, JSON.stringify(p));
-  } catch {
-    // 저장 공간이 막힌 환경(시크릿 모드 등)에서는 이번 세션만 기억한다.
-  }
 }

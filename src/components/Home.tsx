@@ -3,6 +3,7 @@ import { APP_NAME, APP_TAGLINE } from "@/lib/brand";
 import { today } from "@/lib/date";
 import { grass, longestStreak, streak, totals, type Progress } from "@/lib/progress";
 import { Grass, GrassLegend } from "./Grass";
+import { Account } from "./Account";
 import { InstallHint } from "./InstallHint";
 
 const WEEKS = 18;
@@ -55,6 +56,8 @@ export function Home({ progress, onStart }: { progress: Progress; onStart: () =>
         <Stat label="정답률" value={total ? `${Math.round((correct / total) * 100)}%` : "–"} />
         <Stat label="만난 문제" value={`${learned}/${QUESTIONS.length}`} />
       </section>
+
+      <Account />
 
       <InstallHint />
 

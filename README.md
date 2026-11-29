@@ -24,19 +24,22 @@ npm run dev
 
 서비스 워커는 production 빌드에서만 등록된다. PWA를 확인하려면 `npm run build && npm start`.
 
+선택형 로그인(Supabase)을 쓰려면 `.env.example`을 `.env.local`로 복사해 값을 채운다. 없으면 로그인 카드만 숨고 나머지는 그대로 동작한다.
+
 ## 구조
 
 ```
 content/questions/   문제 은행 (spelling, spacing, vocab).json
 scripts/             콘텐츠 검증 스크립트
 src/app/             페이지, 매니페스트, 아이콘
-src/components/      화면 (Home, Quiz, Result, Grass, InstallHint)
+src/components/      화면 (Home, Quiz, Result, Grass, InstallHint, Account)
 src/data/            문제 타입, 출처 URL 생성, 로더
-src/lib/             학습 로직 (간격 반복, 연속 학습, 잔디), 저장소
+src/lib/             학습 로직 (간격 반복, 연속 학습, 잔디), 답 기록(journal), 동기화(sync), 신고 링크
 public/sw.js         서비스 워커
+supabase/migrations/ DB 테이블·권한·RLS (Supabase SQL Editor에서 실행)
 docs/                기획, 설계, 의사결정 기록(ADR), 진행 기록
 ```
 
 ## 배포
 
-Vercel에 GitHub 저장소를 연결하면 main 푸시마다 자동 배포된다. 환경 변수는 아직 없다.
+Vercel에 GitHub 저장소를 연결하면 main 푸시마다 자동 배포된다. 환경 변수는 `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` 두 개다(둘 다 공개 값). 설정 순서는 [ADR 0008](docs/adr/0008-optional-login-supabase.md).

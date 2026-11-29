@@ -4,9 +4,10 @@ import { useState } from "react";
 import { QUESTIONS } from "@/data/questions";
 import type { Question } from "@/data/types";
 import { today } from "@/lib/date";
-import { recordSet, type Answer } from "@/lib/progress";
+import type { Answer } from "@/lib/progress";
 import { pickSet, shuffleOptions } from "@/lib/session";
-import { setProgress, useProgress } from "@/lib/store";
+import { recordAnswers, useProgress } from "@/lib/store";
+import { syncNow } from "@/lib/sync";
 import { Home } from "./Home";
 import { Quiz } from "./Quiz";
 import { Result } from "./Result";
@@ -30,7 +31,8 @@ export function App() {
 
   const finish = (answers: Answer[]) => {
     const day = today();
-    setProgress(recordSet(progress, answers, day));
+    recordAnswers(answers, day);
+    void syncNow();
     if (view.name === "quiz") setView({ name: "result", set: view.set, answers, day });
     window.scrollTo(0, 0);
   };
