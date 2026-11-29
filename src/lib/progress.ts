@@ -25,43 +25,50 @@ export interface Progress {
   days: Record<DateKey, DayLog>;
 }
 
-/** 상자별 복습 간격(일). 틀리면 0번 상자로 돌아가 내일 다시 나온다. */
-export const INTERVALS = [1, 2, 4, 7, 15, 30];
+/**
+ * 상자별 복습 간격(일). 잘 아는 문제일수록 간격이 길어진다(Anki의 성숙도와 같은 생각).
+ * 상자 번호는 저장 기록에 그대로 남으므로 앞쪽 값을 바꾸지 말고 뒤에만 덧붙인다.
+ */
+export const INTERVALS = [1, 2, 4, 7, 15, 30, 60, 120, 180];
 
 /** 처음 본 문제를 맞히면 바로 이 상자로 간다(4일 뒤). 이미 아는 문제를 이틀 만에 다시 풀지 않게. */
 export const FIRST_CORRECT_BOX = 2;
+
+/** 이 상자(30일) 이상에서 틀리면 처음으로 돌리지 않고 LAPSE_DROP 상자만 내린다. */
+export const MATURE_BOX = 5;
+export const LAPSE_DROP = 2;
 
 export const emptyProgress = (): Progress => ({ version: 1, cards: {}, days: {} });
 
 export interface Answer {
   id: string;
   correct: boolean;
+  /** 맞혔지만 "헷갈렸어요"를 누름. 간격을 늘리지 않는다. */
+  unsure?: boolean;
+}
+
+/** 답 하나로 다음 상자를 정한다. (docs/product/learning-design.md) */
+export function nextBox(prev: CardState | undefined, a: Answer, day: DateKey): { box: number; due: DateKey } {
+  const at = (box: number) => ({ box, due: addDays(day, INTERVALS[box]) });
+  if (!a.correct) {
+    // 잘 알던 문제는 한 번 틀렸다고 처음으로 돌리지 않는다.
+    return at(prev && prev.box >= MATURE_BOX ? prev.box - LAPSE_DROP : 0);
+  }
+  // 복습일 전에 다시 푼 문제(같은 날 '한 번 더' 등)는 맞혀도 그대로다.
+  if (prev && prev.due > day) return { box: prev.box, due: prev.due };
+  if (a.unsure) return at(prev ? prev.box : 1);
+  return at(prev ? Math.min(prev.box + 1, INTERVALS.length - 1) : FIRST_CORRECT_BOX);
 }
 
 /** 학습 1회(6문제)를 마쳤을 때 기록을 갱신한다. 원본은 건드리지 않는다. */
 export function recordSet(p: Progress, answers: Answer[], day: DateKey): Progress {
   const cards = { ...p.cards };
-  for (const { id, correct } of answers) {
-    const prev = cards[id];
-    // 복습일 전에 다시 푼 문제(같은 날 '한 번 더' 등)는 맞혀도 상자를 올리지 않는다.
-    const early = prev !== undefined && prev.due > day;
-    let box: number;
-    let due: DateKey;
-    if (!correct) {
-      box = 0;
-      due = addDays(day, INTERVALS[0]);
-    } else if (early) {
-      box = prev.box;
-      due = prev.due;
-    } else {
-      box = prev ? Math.min(prev.box + 1, INTERVALS.length - 1) : FIRST_CORRECT_BOX;
-      due = addDays(day, INTERVALS[box]);
-    }
-    cards[id] = {
-      box,
-      due,
+  for (const a of answers) {
+    const prev = cards[a.id];
+    cards[a.id] = {
+      ...nextBox(prev, a, day),
       seen: (prev?.seen ?? 0) + 1,
-      correct: (prev?.correct ?? 0) + (correct ? 1 : 0),
+      correct: (prev?.correct ?? 0) + (a.correct ? 1 : 0),
     };
   }
   const prevDay = p.days[day] ?? { sets: 0, correct: 0, total: 0 };

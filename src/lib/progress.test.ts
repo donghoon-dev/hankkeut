@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { QUESTIONS } from "@/data/questions";
-import { emptyProgress, grass, longestStreak, recordSet, streak, type Progress } from "./progress";
+import { emptyProgress, grass, longestStreak, nextBox, recordSet, streak, type CardState, type Progress } from "./progress";
 import { pickSet, shuffleOptions } from "./session";
 
 const withDays = (...days: string[]): Progress => {
@@ -56,6 +56,29 @@ describe("recordSet", () => {
     let p = recordSet(emptyProgress(), [{ id: "a", correct: true }], "2026-11-29");
     p = recordSet(p, [{ id: "a", correct: true }], "2026-12-03");
     expect(p.cards.a).toMatchObject({ box: 3, due: "2026-12-10" });
+  });
+});
+
+describe("nextBox", () => {
+  const card = (box: number, due: string): CardState => ({ box, due, seen: 3, correct: 3 });
+  const day = "2026-11-29";
+
+  it("간격은 성숙할수록 몇 달 단위까지 늘어난다", () => {
+    expect(nextBox(card(5, day), { id: "a", correct: true }, day)).toEqual({ box: 6, due: "2027-01-28" });
+    expect(nextBox(card(8, day), { id: "a", correct: true }, day)).toEqual({ box: 8, due: "2027-05-28" });
+  });
+  it("잘 알던 문제(30일 이상)를 틀리면 두 단계만 내려간다", () => {
+    expect(nextBox(card(6, day), { id: "a", correct: false }, day).box).toBe(4);
+    expect(nextBox(card(5, day), { id: "a", correct: false }, day).box).toBe(3);
+  });
+  it("덜 익은 문제를 틀리면 처음으로", () => {
+    expect(nextBox(card(4, day), { id: "a", correct: false }, day)).toEqual({ box: 0, due: "2026-11-30" });
+  });
+  it("헷갈렸어요: 상자를 올리지 않고 같은 간격으로 다시", () => {
+    expect(nextBox(card(3, day), { id: "a", correct: true, unsure: true }, day)).toEqual({ box: 3, due: "2026-12-06" });
+  });
+  it("처음 보고 헷갈렸어요: 이틀 뒤", () => {
+    expect(nextBox(undefined, { id: "a", correct: true, unsure: true }, day)).toEqual({ box: 1, due: "2026-12-01" });
   });
 });
 
