@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { authEnabled } from "@/lib/supabase";
 import { signIn, signOut, syncNow, useAccount } from "@/lib/sync";
@@ -94,7 +95,12 @@ export function Account() {
               로그인을 시작하지 못했어요. 잠시 뒤 다시 시도해 주세요.
             </p>
           )}
-          <p className="mt-2 text-center text-[12px] text-muted">지금까지의 기록을 그대로 옮겨요. 로그인하지 않아도 계속 쓸 수 있어요.</p>
+          <p className="mt-2 text-center text-[12px] text-muted">
+            지금까지의 기록을 그대로 옮겨요. 로그인하지 않아도 계속 쓸 수 있어요.{" "}
+            <Link href="/privacy" className="underline underline-offset-4 transition hover:text-ink">
+              개인정보처리방침
+            </Link>
+          </p>
         </div>
       )}
     </section>

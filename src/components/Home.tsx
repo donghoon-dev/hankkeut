@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { QUESTION_BY_ID, QUESTIONS } from "@/data/questions";
 import { APP_NAME, APP_TAGLINE } from "@/lib/brand";
 import { grass, longestStreak, streak, totals, type Progress } from "@/lib/progress";
@@ -62,9 +63,19 @@ export function Home({ progress, onStart }: { progress: Progress; onStart: () =>
       <InstallHint />
 
       <footer className="mt-8 text-center text-xs leading-relaxed text-muted">
-        모든 해설에는 국립국어원 「한글 맞춤법」·「표준어 규정」·
-        <br />
-        「표준국어대사전」 출처를 붙였어요.
+        <p>
+          모든 해설에는 국립국어원 「한글 맞춤법」·「표준어 규정」·
+          <br />
+          「표준국어대사전」 출처를 붙였어요.
+        </p>
+        <p className="mt-2">
+          <Link
+            href="/privacy"
+            className="inline-flex min-h-11 items-center px-2 underline underline-offset-4 transition hover:text-ink"
+          >
+            개인정보처리방침
+          </Link>
+        </p>
       </footer>
 
       <div className="fixed inset-x-0 bottom-0 bg-gradient-to-t from-bg via-bg to-transparent px-5 pt-8 pb-[max(env(safe-area-inset-bottom),1.25rem)]">

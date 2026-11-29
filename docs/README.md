@@ -22,7 +22,7 @@
 
 결정하면 ADR로 옮기고 여기서 지운다.
 
-1. **이름**: "한끗"으로 GitHub 저장소(`donghoon-dev/hankkeut`)를 만들었다. 화면 이름까지 확정하면 ADR로 옮긴다. 후보는 [naming.md](product/naming.md).
+1. ~~이름~~: 화면 이름은 **`한 끗`**(표준국어대사전 띄어쓰기 기준), 저장소 이름은 `hankkeut`로 확정. ([naming.md](product/naming.md))
 2. ~~로그인·기기 간 동기화~~: 선택형 로그인으로 결정. [ADR 0008](adr/0008-optional-login-supabase.md)
 3. **익명 사용 신호 수집**: 문제별 정답률을 모아야 어려운·잘못된 문제를 찾는다. 서버 저장소가 필요하다. [pipeline.md](content/pipeline.md) 4단계
 4. **LLM 초안 생성 도입 여부와 비용 상한**: [pipeline.md](content/pipeline.md) 1단계
