@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { QUESTIONS } from "@/data/questions";
-import { emptyProgress, grass, longestStreak, nextBox, recordSet, streak, type CardState, type Progress } from "./progress";
+import { emptyProgress, grass, longestStreak, nextBox, recordSet, streak, totals, type CardState, type Progress } from "./progress";
 import { pickSet, shuffleOptions } from "./session";
 
 const withDays = (...days: string[]): Progress => {
@@ -127,5 +127,17 @@ describe("pickSet", () => {
     const q = QUESTIONS[0];
     const s = shuffleOptions(q, () => 0);
     expect(s.options[s.answer]).toBe(q.options[q.answer]);
+  });
+});
+
+describe("totals", () => {
+  it("현행 문제 목록을 넘기면 빠진 문제는 만난 문제 수에서 제외한다", () => {
+    const p = recordSet(emptyProgress(), [
+      { id: "sp-keep", correct: true },
+      { id: "sp-retired", correct: false },
+    ], "2026-11-29");
+    expect(totals(p).learned).toBe(2);
+    expect(totals(p, new Set(["sp-keep"])).learned).toBe(1);
+    expect(totals(p, new Set(["sp-keep"])).total).toBe(2);
   });
 });

@@ -1,8 +1,8 @@
 import { addDays, fromKey, type DateKey } from "./date";
 
 /**
- * 학습 기록. 지금은 기기(localStorage)에만 저장한다. (docs/adr/0002)
- * 구조를 바꾸면 version을 올리고 migrate()에 변환을 추가한다.
+ * 학습 기록의 집계 상태(Progress). 원본은 journal.ts(이벤트 로그)에 저장되고,
+ * 이 구조는 기준점(baseline)과 화면 계산에 쓰인다. (docs/adr/0008)
  */
 export interface CardState {
   /** 라이트너 상자 번호. 0 = 방금 틀림, 클수록 잘 아는 문제 */
@@ -45,6 +45,8 @@ export interface Answer {
   correct: boolean;
   /** 맞혔지만 "헷갈렸어요"를 누름. 간격을 늘리지 않는다. */
   unsure?: boolean;
+  /** 이번 학습에서 사용자가 고른 보기 문구(결과 화면 표시용, 서버·저장소에는 남기지 않는다). */
+  chosen?: string;
 }
 
 /** 답 하나로 다음 상자를 정한다. (docs/product/learning-design.md) */
@@ -141,14 +143,17 @@ export function grass(p: Progress, day: DateKey, weeks: number): GrassCell[][] {
   return columns;
 }
 
-export function totals(p: Progress) {
+export function totals(p: Progress, activeIds?: ReadonlySet<string> | ReadonlyMap<string, unknown>) {
   let correct = 0;
   let total = 0;
   for (const d of Object.values(p.days)) {
     correct += d.correct;
     total += d.total;
   }
-  return { correct, total, learned: Object.keys(p.cards).length };
+  const learned = activeIds
+    ? Object.keys(p.cards).filter((id) => activeIds.has(id)).length
+    : Object.keys(p.cards).length;
+  return { correct, total, learned };
 }
 
 // ---- 저장 형식 ----

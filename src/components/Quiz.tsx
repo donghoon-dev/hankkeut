@@ -36,7 +36,7 @@ export function Quiz({ set, onFinish, onQuit }: Props) {
     (i: number) => {
       if (selected !== null || i >= q.options.length) return;
       setSelected(i);
-      if (!retry) setAnswers((a) => [...a, { id: q.id, correct: i === q.answer }]);
+      if (!retry) setAnswers((a) => [...a, { id: q.id, correct: i === q.answer, chosen: q.options[i] }]);
     },
     [q, retry, selected],
   );

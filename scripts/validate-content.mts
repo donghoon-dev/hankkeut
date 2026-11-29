@@ -45,20 +45,37 @@ for (const [category, prefix] of Object.entries(FILES)) {
     } else {
       if (!options.every(isStr)) fail("빈 보기가 있음");
       if (new Set(options).size !== options.length) fail("보기 중복");
-      if (typeof q.answer !== "number" || q.answer < 0 || q.answer >= options.length) {
-        fail("answer가 보기 범위를 벗어남");
+      if (q.answer !== 0) fail("정답을 첫 번째 보기에 두고 answer는 0이어야 함");
+      if (isStr(q.prompt)) {
+        const blanks = q.prompt.split("___").length - 1;
+        if (blanks >= 2) {
+          for (const opt of options) {
+            if (isStr(opt) && opt.split(" / ").length !== blanks) {
+              fail(`빈칸이 ${blanks}개인데 보기 '${opt}'가 ' / '로 ${blanks}칸 나눠지지 않음`);
+            }
+          }
+        }
       }
+    }
+
+    if (isStr(q.example)) {
+      const lines = q.example.split(" / ");
+      if (new Set(lines).size !== lines.length) fail("예문(example)에 중복 줄이 있음");
     }
 
     const refs = q.refs;
     if (!Array.isArray(refs) || refs.length === 0) fail("출처(refs)가 최소 1개 필요");
     else {
+      const refKeys = new Set<string>();
       for (const r of refs as Raw[]) {
         if (!REF_KINDS.has(String(r.kind))) fail(`알 수 없는 출처 종류: ${String(r.kind)}`);
         if (r.kind === "dict" ? !isStr(r.word) : !isStr(r.detail)) fail("출처 내용이 비어 있음");
         if (r.kind === "dict" && /^-/.test(String(r.query ?? r.word))) {
           fail("사전 검색어가 하이픈으로 시작하면 결과가 0건. query에 하이픈 없는 검색어를 적을 것");
         }
+        const key = `${String(r.kind)}:${String(r.kind === "dict" ? r.word : r.detail)}`;
+        if (refKeys.has(key)) fail(`출처 중복: ${key}`);
+        refKeys.add(key);
       }
     }
 

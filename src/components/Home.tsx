@@ -1,4 +1,4 @@
-import { QUESTIONS } from "@/data/questions";
+import { QUESTION_BY_ID, QUESTIONS } from "@/data/questions";
 import { APP_NAME, APP_TAGLINE } from "@/lib/brand";
 import { grass, longestStreak, streak, totals, type Progress } from "@/lib/progress";
 import { useToday } from "@/lib/store";
@@ -13,7 +13,7 @@ export function Home({ progress, onStart }: { progress: Progress; onStart: () =>
   const current = streak(progress, day);
   const best = longestStreak(progress);
   const doneToday = (progress.days[day]?.sets ?? 0) > 0;
-  const { correct, total, learned } = totals(progress);
+  const { correct, total, learned } = totals(progress, QUESTION_BY_ID);
 
   const status = doneToday
     ? "오늘의 학습 완료. 내일 또 만나요."

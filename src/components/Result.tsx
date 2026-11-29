@@ -1,4 +1,5 @@
 import { CATEGORY_LABEL, type Question } from "@/data/types";
+import { addDays } from "@/lib/date";
 import { grass, streak, type Answer, type Progress } from "@/lib/progress";
 import { WeekStrip } from "./Grass";
 
@@ -11,17 +12,26 @@ interface Props {
   onAgain: () => void;
 }
 
-function message(score: number, total: number) {
+function message(score: number, total: number, hasTomorrow: boolean) {
   if (score === total) return "전부 맞혔어요. 완벽해요!";
-  if (score >= total - 2) return "잘했어요. 틀린 문제는 내일 다시 나와요.";
-  return "괜찮아요. 틀린 문제는 내일 다시 만나면 돼요.";
+  const retryHint = hasTomorrow
+    ? "틀린 문제는 내일 다시 나와요."
+    : "틀린 문제는 간격을 줄여서 곧 다시 나와요.";
+  if (score >= total - 2) return `잘했어요. ${retryHint}`;
+  if (score > 0) return `괜찮아요. ${retryHint}`;
+  return `처음엔 누구나 헷갈려요. ${retryHint}`;
 }
 
 export function Result({ progress, set, answers, day, onHome, onAgain }: Props) {
   const score = answers.filter((a) => a.correct).length;
   const current = streak(progress, day);
   const firstToday = progress.days[day]?.sets === 1;
-  const wrong = set.filter((q) => answers.find((a) => a.id === q.id && !a.correct));
+  const byId = new Map(answers.map((a) => [a.id, a]));
+  const wrong = set
+    .map((q) => ({ q, answer: byId.get(q.id) }))
+    .filter((x): x is { q: Question; answer: Answer } => Boolean(x.answer && !x.answer.correct));
+  const tomorrow = addDays(day, 1);
+  const hasTomorrow = wrong.some(({ q }) => progress.cards[q.id]?.due === tomorrow);
 
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col px-5 pt-[max(env(safe-area-inset-top),1.25rem)] pb-44">
@@ -34,7 +44,7 @@ export function Result({ progress, set, answers, day, onHome, onAgain }: Props) 
         <p className="mt-4 text-[17px]">
           {set.length}문제 중 <b className="tabular-nums">{score}</b>문제 정답
         </p>
-        <p className="mt-1 text-sm text-muted">{message(score, set.length)}</p>
+        <p className="mt-1 text-sm text-muted">{message(score, set.length, hasTomorrow)}</p>
       </section>
 
       <section className="animate-rise mt-8 rounded-3xl bg-surface px-5 py-4 shadow-[0_1px_0_var(--line)]">
@@ -45,12 +55,17 @@ export function Result({ progress, set, answers, day, onHome, onAgain }: Props) 
       {wrong.length > 0 && (
         <section className="animate-rise mt-8 rounded-3xl bg-surface p-5 shadow-[0_1px_0_var(--line)] [animation-delay:80ms]">
           <p className="text-sm text-muted">다시 볼 문제</p>
-          <ul className="mt-3 space-y-3">
-            {wrong.map((q) => (
+          <ul className="mt-3 space-y-3.5">
+            {wrong.map(({ q, answer }) => (
               <li key={q.id} className="text-[15px] leading-relaxed">
-                <span className="mr-2 text-xs text-accent">{CATEGORY_LABEL[q.category]}</span>
-                <b>{q.options[q.answer]}</b>
-                <span className="text-muted"> — {q.explanation.split(". ")[0].replace(/\.$/, "")}.</span>
+                <div>
+                  <span className="mr-2 text-xs font-medium text-accent">{CATEGORY_LABEL[q.category]}</span>
+                  <b>{q.options[q.answer]}</b>
+                  {answer.chosen && (
+                    <span className="ml-2 text-xs text-bad">내 답: {answer.chosen}</span>
+                  )}
+                </div>
+                <p className="mt-0.5 text-sm text-muted">{q.explanation.split(". ")[0].replace(/\.$/, "")}.</p>
               </li>
             ))}
           </ul>
@@ -66,7 +81,7 @@ export function Result({ progress, set, answers, day, onHome, onAgain }: Props) 
           >
             확인
           </button>
-          <button onClick={onAgain} className="w-full rounded-2xl py-3 text-[15px] text-muted transition hover:text-ink">
+          <button onClick={onAgain} className="min-h-11 w-full rounded-2xl py-3 text-[15px] text-muted transition hover:text-ink">
             한 번 더 학습하기
           </button>
         </div>
