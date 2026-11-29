@@ -371,5 +371,823 @@
         "word": "못하다"
       }
     ]
+  },
+  {
+    "id": "sc-jinanju",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "지난주에 만났어요.",
+      "지난 주에 만났어요."
+    ],
+    "answer": 0,
+    "explanation": "'지난주'는 사전에 오른 한 단어라 붙여 써요. '지난달, 지난해'도 같아요.",
+    "example": "지난주 금요일 / 지난해 겨울",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제2항"
+      },
+      {
+        "kind": "dict",
+        "word": "지난주"
+      }
+    ]
+  },
+  {
+    "id": "sc-ibeonju",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "이번 주에 끝내자.",
+      "이번주에 끝내자."
+    ],
+    "answer": 0,
+    "explanation": "'지난주'와 달리 '이번 주'는 한 단어가 아니라서 띄어 써요. '다음 주'도 띄어요.",
+    "example": "이번 주 토요일 / 다음 주 월요일",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제2항"
+      },
+      {
+        "kind": "dict",
+        "word": "이번"
+      }
+    ]
+  },
+  {
+    "id": "sc-geo",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "내일 출발할 거야.",
+      "내일 출발할거야."
+    ],
+    "answer": 0,
+    "explanation": "'거'는 '것'을 입말로 쓴 의존 명사라 앞말과 띄어 써요.",
+    "example": "곧 끝날 거예요. / 이제 그만할 거야.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제42항"
+      },
+      {
+        "kind": "dict",
+        "word": "거"
+      }
+    ]
+  },
+  {
+    "id": "sc-te",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "곧 도착할 테니까 기다려.",
+      "곧 도착할테니까 기다려."
+    ],
+    "answer": 0,
+    "explanation": "'테'는 '터'(예정, 의지)에 '이'가 붙어 줄어든 말로, 의존 명사라 띄어 써요.",
+    "example": "내가 할 테니 걱정 마.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제42항"
+      },
+      {
+        "kind": "dict",
+        "word": "터"
+      }
+    ]
+  },
+  {
+    "id": "sc-jalhada",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "그는 노래를 잘한다.",
+      "그는 노래를 잘 한다."
+    ],
+    "answer": 0,
+    "explanation": "'능숙하게 하다'라는 뜻의 '잘하다'는 한 단어라 붙여 써요. '잘 먹는다'처럼 다른 동사를 꾸밀 때는 띄어요.",
+    "example": "요리를 잘한다. / 밥을 잘 먹는다.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제2항"
+      },
+      {
+        "kind": "dict",
+        "word": "잘하다"
+      }
+    ]
+  },
+  {
+    "id": "sc-geujung",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "그중에서 하나만 골라.",
+      "그 중에서 하나만 골라."
+    ],
+    "answer": 0,
+    "explanation": "'그중'은 '범위가 정해진 여럿 가운데'라는 뜻의 한 단어라 붙여 써요.",
+    "example": "그중 제일 큰 것을 샀다.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제2항"
+      },
+      {
+        "kind": "dict",
+        "word": "그중"
+      }
+    ]
+  },
+  {
+    "id": "sc-bojalgeot",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "보잘것없는 실력이지만 해 볼게요.",
+      "보잘 것 없는 실력이지만 해 볼게요."
+    ],
+    "answer": 0,
+    "explanation": "'보잘것없다'는 한 단어라 붙여 써요.",
+    "example": "보잘것없는 선물이에요.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제2항"
+      },
+      {
+        "kind": "dict",
+        "word": "보잘것없다"
+      }
+    ]
+  },
+  {
+    "id": "sc-sseuldeeopda",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "쓸데없는 걱정은 그만해.",
+      "쓸 데 없는 걱정은 그만해."
+    ],
+    "answer": 0,
+    "explanation": "'쓸데없다'는 한 단어라 붙여 써요.",
+    "example": "쓸데없이 돈을 썼다.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제2항"
+      },
+      {
+        "kind": "dict",
+        "word": "쓸데없다"
+      }
+    ]
+  },
+  {
+    "id": "sc-motjianta",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "프로 못지않은 실력이다.",
+      "프로 못지 않은 실력이다."
+    ],
+    "answer": 0,
+    "explanation": "'못지않다'는 한 단어라 붙여 써요.",
+    "example": "형 못지않게 키가 크다.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제2항"
+      },
+      {
+        "kind": "dict",
+        "word": "못지않다"
+      }
+    ]
+  },
+  {
+    "id": "sc-jung",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "지금 회의 중이에요.",
+      "지금 회의중이에요."
+    ],
+    "answer": 0,
+    "explanation": "'무엇을 하는 동안'을 뜻하는 '중'은 의존 명사라 띄어 써요. 다만 '그중, 은연중'처럼 한 단어가 된 말은 붙여요.",
+    "example": "통화 중 / 수업 중",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제42항"
+      },
+      {
+        "kind": "dict",
+        "word": "중"
+      }
+    ]
+  },
+  {
+    "id": "sc-geudongan",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "그동안 잘 지냈어?",
+      "그 동안 잘 지냈어?"
+    ],
+    "answer": 0,
+    "explanation": "'그동안'은 한 단어라 붙여 써요.",
+    "example": "그동안 고마웠어요.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제2항"
+      },
+      {
+        "kind": "dict",
+        "word": "그동안"
+      }
+    ]
+  },
+  {
+    "id": "sc-cheotnal",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "입사 첫날이라 긴장했다.",
+      "입사 첫 날이라 긴장했다."
+    ],
+    "answer": 0,
+    "explanation": "'첫날'은 한 단어라 붙여 써요. 반면 '첫 만남, 첫 경험'은 한 단어가 아니라 띄어요.",
+    "example": "첫날 / 첫 만남",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제2항"
+      },
+      {
+        "kind": "dict",
+        "word": "첫날"
+      }
+    ]
+  },
+  {
+    "id": "sc-hanjan",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "퇴근하고 한잔하자.",
+      "퇴근하고 한 잔 하자."
+    ],
+    "answer": 0,
+    "explanation": "'간단하게 한 차례 차나 술 따위를 마시다'라는 뜻의 '한잔하다'는 한 단어라 붙여 써요. 잔 수를 셀 때는 '물 한 잔'처럼 띄어요.",
+    "example": "커피 한 잔 / 오랜만에 한잔했다.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제2항"
+      },
+      {
+        "kind": "dict",
+        "word": "한잔하다"
+      }
+    ]
+  },
+  {
+    "id": "sc-jaldoeda",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "일이 잘돼서 다행이다.",
+      "일이 잘 돼서 다행이다."
+    ],
+    "answer": 0,
+    "explanation": "'일이 좋게 이루어지다'라는 뜻의 '잘되다'는 한 단어라 붙여 써요.",
+    "example": "사업이 잘됐다.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제2항"
+      },
+      {
+        "kind": "dict",
+        "word": "잘되다"
+      }
+    ]
+  },
+  {
+    "id": "sc-ttuieo",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "여기는 띄어 써야 해요.",
+      "여기는 띄어써야 해요."
+    ],
+    "answer": 0,
+    "explanation": "명사 '띄어쓰기'는 한 단어지만, 동사로 쓸 때는 '띄어'와 '쓰다'를 띄어 써요.",
+    "example": "띄어쓰기가 어렵다. / 단어는 띄어 쓴다.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제2항"
+      },
+      {
+        "kind": "dict",
+        "word": "띄어쓰기"
+      }
+    ]
+  },
+  {
+    "id": "sc-susip",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "수십 명이 모였다.",
+      "수 십 명이 모였다."
+    ],
+    "answer": 0,
+    "explanation": "'몇'의 뜻을 더하는 '수-'는 접두사라 '수십, 수백'처럼 붙여 써요.",
+    "example": "수백 번 연습했다.",
+    "refs": [
+      {
+        "kind": "dict",
+        "word": "수십"
+      }
+    ]
+  },
+  {
+    "id": "sc-myeotgae",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "사과가 다섯 개 남았어.",
+      "사과가 다섯개 남았어."
+    ],
+    "answer": 0,
+    "explanation": "'개'는 수를 세는 단위 명사라 앞말과 띄어 써요. 다만 '5개'처럼 아라비아 숫자 뒤나 '몇 개'처럼 한 음절 말이 이어질 때는 붙여 써도 돼요.",
+    "example": "사과 다섯 개 / 학생 세 명",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제43항"
+      },
+      {
+        "kind": "rule",
+        "detail": "제46항"
+      }
+    ]
+  },
+  {
+    "id": "sc-neunji",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "그가 왜 화가 났는지 모르겠다.",
+      "그가 왜 화가 났는 지 모르겠다."
+    ],
+    "answer": 0,
+    "explanation": "막연한 의문을 나타내는 '-는지'는 어미라 붙여 써요. 시간이 지났음을 나타내는 '지'만 띄어요.",
+    "example": "어디 가는지 물어봤다. / 떠난 지 오래다.",
+    "refs": [
+      {
+        "kind": "dict",
+        "word": "-는지",
+        "query": "는지"
+      }
+    ]
+  },
+  {
+    "id": "sc-sipda",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "시원한 물을 마시고 싶다.",
+      "시원한 물을 마시고싶다."
+    ],
+    "answer": 0,
+    "explanation": "'-고 싶다'는 붙여 쓸 수 없어요. 보조 용언을 붙여 써도 되는 건 '-아/-어' 뒤 등 정해진 경우뿐이에요.",
+    "example": "집에 가고 싶다.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제47항"
+      },
+      {
+        "kind": "dict",
+        "word": "싶다"
+      }
+    ]
+  },
+  {
+    "id": "sc-ba",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "평소 느낀 바를 말해 보세요.",
+      "평소 느낀바를 말해 보세요."
+    ],
+    "answer": 0,
+    "explanation": "'앞에서 말한 내용, 일'을 뜻하는 '바'는 의존 명사라 띄어 써요.",
+    "example": "내가 알던 바와 달랐다.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제42항"
+      },
+      {
+        "kind": "dict",
+        "word": "바"
+      }
+    ]
+  },
+  {
+    "id": "sc-gim",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "마트 가는 김에 우유도 사 와.",
+      "마트 가는김에 우유도 사 와."
+    ],
+    "answer": 0,
+    "explanation": "'어떤 일의 기회'를 뜻하는 '김'은 의존 명사라 띄어 써요.",
+    "example": "말 나온 김에 정하자.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제42항"
+      },
+      {
+        "kind": "dict",
+        "word": "김"
+      }
+    ]
+  },
+  {
+    "id": "sc-deung",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "사과, 배, 포도 등을 샀다.",
+      "사과, 배, 포도등을 샀다."
+    ],
+    "answer": 0,
+    "explanation": "여러 가지를 늘어놓을 때 쓰는 '등'은 띄어 써요.",
+    "example": "서울, 부산, 대구 등",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제45항"
+      },
+      {
+        "kind": "dict",
+        "word": "등"
+      }
+    ]
+  },
+  {
+    "id": "sc-mit",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "이사장 및 이사들이 참석했다.",
+      "이사장및 이사들이 참석했다."
+    ],
+    "answer": 0,
+    "explanation": "두 말을 이어 주는 '및'은 띄어 써요.",
+    "example": "교사 및 학생",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제45항"
+      }
+    ]
+  },
+  {
+    "id": "sc-dae",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "청군 대 백군",
+      "청군대 백군"
+    ],
+    "answer": 0,
+    "explanation": "두 편을 맞서게 하는 '대'는 띄어 써요.",
+    "example": "한국 대 일본의 경기",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제45항"
+      }
+    ]
+  },
+  {
+    "id": "sc-gachi",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "얼굴이 눈같이 희다.",
+      "얼굴이 눈 같이 희다."
+    ],
+    "answer": 0,
+    "explanation": "'처럼'의 뜻으로 쓰는 '같이'는 조사라 앞말에 붙여 써요. '친구와 같이 갔다'처럼 '함께'의 뜻일 때는 띄어요.",
+    "example": "새벽같이 나갔다. / 다 같이 가자.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제41항"
+      },
+      {
+        "kind": "dict",
+        "word": "같이"
+      }
+    ]
+  },
+  {
+    "id": "sc-cheoreom",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "너처럼 하고 싶어.",
+      "너 처럼 하고 싶어."
+    ],
+    "answer": 0,
+    "explanation": "'처럼'은 조사라 앞말에 붙여 써요.",
+    "example": "꽃처럼 예쁘다.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제41항"
+      },
+      {
+        "kind": "dict",
+        "word": "처럼"
+      }
+    ]
+  },
+  {
+    "id": "sc-buteo",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "아침부터 저녁까지 일했다.",
+      "아침 부터 저녁 까지 일했다."
+    ],
+    "answer": 0,
+    "explanation": "'부터'와 '까지'는 조사라 앞말에 붙여 써요.",
+    "example": "처음부터 끝까지",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제41항"
+      }
+    ]
+  },
+  {
+    "id": "sc-keonyeong",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "밥은커녕 물도 못 마셨다.",
+      "밥은 커녕 물도 못 마셨다."
+    ],
+    "answer": 0,
+    "explanation": "'커녕'은 조사라 앞말에 붙여 써요. '은커녕'도 통째로 붙여요.",
+    "example": "칭찬은커녕 꾸중만 들었다.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제41항"
+      },
+      {
+        "kind": "dict",
+        "word": "커녕"
+      }
+    ]
+  },
+  {
+    "id": "sc-mada",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "갈 때마다 문이 닫혀 있다.",
+      "갈 때 마다 문이 닫혀 있다."
+    ],
+    "answer": 0,
+    "explanation": "'마다'는 조사라 앞말에 붙여 써요.",
+    "example": "날마다 / 사람마다",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제41항"
+      },
+      {
+        "kind": "dict",
+        "word": "마다"
+      }
+    ]
+  },
+  {
+    "id": "sc-chae",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "옷을 입은 채로 잠들었다.",
+      "옷을 입은채로 잠들었다."
+    ],
+    "answer": 0,
+    "explanation": "'이미 있는 상태 그대로'를 뜻하는 '채'는 의존 명사라 띄어 써요.",
+    "example": "불을 켠 채 나갔다.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제42항"
+      },
+      {
+        "kind": "dict",
+        "word": "채"
+      }
+    ]
+  },
+  {
+    "id": "sc-jul",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "네가 그럴 줄 알았어.",
+      "네가 그럴줄 알았어."
+    ],
+    "answer": 0,
+    "explanation": "'방법, 사실'을 뜻하는 '줄'은 의존 명사라 띄어 써요.",
+    "example": "운전할 줄 안다.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제42항"
+      },
+      {
+        "kind": "dict",
+        "word": "줄"
+      }
+    ]
+  },
+  {
+    "id": "sc-deut",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "날아갈 듯 기뻤다.",
+      "날아갈듯 기뻤다."
+    ],
+    "answer": 0,
+    "explanation": "관형사형 '-ㄹ, -ㄴ' 뒤에 오는 '듯'은 '듯이'의 준말인 의존 명사라 띄어 써요. '흘러가듯'처럼 어간 바로 뒤에 붙는 '-듯'은 어미라 붙여 써요.",
+    "example": "죽은 듯 조용했다. / 물 흐르듯 말한다.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제42항"
+      },
+      {
+        "kind": "dict",
+        "word": "듯"
+      }
+    ]
+  },
+  {
+    "id": "sc-igeotjeogeot",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "여행 짐을 이것저것 챙겼다.",
+      "여행 짐을 이것 저것 챙겼다."
+    ],
+    "answer": 0,
+    "explanation": "'이것저것'은 한 단어라 붙여 써요.",
+    "example": "이것저것 물어봤다.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제2항"
+      },
+      {
+        "kind": "dict",
+        "word": "이것저것"
+      }
+    ]
+  },
+  {
+    "id": "sc-an-haetda",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "숙제를 아직 안 했다.",
+      "숙제를 아직 안했다."
+    ],
+    "answer": 0,
+    "explanation": "'안'은 '아니'가 줄어든 부사라 뒤의 동사와 띄어 써요.",
+    "example": "밥을 안 먹었다.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제2항"
+      },
+      {
+        "kind": "dict",
+        "word": "안"
+      }
+    ]
+  },
+  {
+    "id": "sc-subakke",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "이제 기다릴 수밖에 없다.",
+      "이제 기다릴 수 밖에 없다."
+    ],
+    "answer": 0,
+    "explanation": "'수'는 의존 명사라 띄우고, 그 뒤의 '밖에'는 조사라 '수'에 붙여 '수밖에'로 써요.",
+    "example": "포기할 수밖에 없었다.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제41항"
+      },
+      {
+        "kind": "rule",
+        "detail": "제42항"
+      }
+    ]
+  },
+  {
+    "id": "sc-jeok",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "제주도에 살았던 적이 있다.",
+      "제주도에 살았던적이 있다."
+    ],
+    "answer": 0,
+    "explanation": "'어떤 일이 있었던 때'를 뜻하는 '적'은 의존 명사라 띄어 써요.",
+    "example": "어릴 적 / 만난 적이 없다",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제42항"
+      },
+      {
+        "kind": "dict",
+        "word": "적"
+      }
+    ]
+  },
+  {
+    "id": "sc-geot",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "먹을 것 좀 있어?",
+      "먹을것 좀 있어?"
+    ],
+    "answer": 0,
+    "explanation": "'것'은 의존 명사라 앞말과 띄어 써요.",
+    "example": "아는 것이 힘이다.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제42항"
+      },
+      {
+        "kind": "dict",
+        "word": "것"
+      }
+    ]
+  },
+  {
+    "id": "sc-nareum",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "성적은 노력하기 나름이다.",
+      "성적은 노력하기나름이다."
+    ],
+    "answer": 0,
+    "explanation": "'그것에 달려 있음'을 뜻하는 '나름'은 의존 명사라 띄어 써요.",
+    "example": "사람 나름이다.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제42항"
+      },
+      {
+        "kind": "dict",
+        "word": "나름"
+      }
+    ]
+  },
+  {
+    "id": "sc-ttareum",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "도와주셔서 감사할 따름입니다.",
+      "도와주셔서 감사할따름입니다."
+    ],
+    "answer": 0,
+    "explanation": "'오로지 그것뿐'을 뜻하는 '따름'은 의존 명사라 띄어 써요.",
+    "example": "최선을 다할 따름이다.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제42항"
+      },
+      {
+        "kind": "dict",
+        "word": "따름"
+      }
+    ]
+  },
+  {
+    "id": "sc-surok",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "공부할수록 재미있어진다.",
+      "공부할 수록 재미있어진다."
+    ],
+    "answer": 0,
+    "explanation": "'-ㄹ수록'은 '정도가 더해 감'을 나타내는 어미라 통째로 붙여 써요. 의존 명사 '수'와 다른 말이에요.",
+    "example": "볼수록 정이 간다.",
+    "refs": [
+      {
+        "kind": "dict",
+        "word": "-ㄹ수록",
+        "query": "ㄹ수록"
+      }
+    ]
   }
 ]

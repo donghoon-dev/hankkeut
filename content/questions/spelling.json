@@ -635,5 +635,764 @@
         "query": "데"
       }
     ]
+  },
+  {
+    "id": "sp-eojjaetdeun",
+    "prompt": "___ 오늘 안에는 끝내야 해.",
+    "options": [
+      "어쨌든",
+      "어쨋든"
+    ],
+    "answer": 0,
+    "explanation": "'어쨌든'은 '어찌하였든'이 줄어든 말이에요. '하였'이 줄어 '했'이 되듯 받침은 'ㅆ'으로 적어요.",
+    "example": "어쨌든 결과가 좋으니 다행이다.",
+    "refs": [
+      {
+        "kind": "dict",
+        "word": "어쨌든"
+      }
+    ]
+  },
+  {
+    "id": "sp-gwaenhi",
+    "prompt": "___ 걱정했네.",
+    "options": [
+      "괜히",
+      "괜이"
+    ],
+    "answer": 0,
+    "explanation": "'괜히'는 '괜하다'에서 온 부사라 '-히'로 적어요.",
+    "example": "괜히 말을 꺼냈나 싶었다.",
+    "refs": [
+      {
+        "kind": "dict",
+        "word": "괜히"
+      }
+    ]
+  },
+  {
+    "id": "sp-dwaetda",
+    "prompt": "준비 다 ___?",
+    "options": [
+      "됐어",
+      "됬어"
+    ],
+    "answer": 0,
+    "explanation": "'되었어'가 줄면 '됐어'예요. '됬'이라는 글자는 쓰지 않아요.",
+    "example": "이제 됐다. / 일이 잘됐다.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제35항 [붙임 2]"
+      },
+      {
+        "kind": "dict",
+        "word": "되다"
+      }
+    ]
+  },
+  {
+    "id": "sp-gaesu",
+    "prompt": "남은 사과 ___가 몇 개야?",
+    "options": [
+      "개수",
+      "갯수"
+    ],
+    "answer": 0,
+    "explanation": "한자어끼리 만난 말에는 사이시옷을 넣지 않아요. 예외는 곳간, 셋방, 숫자, 찻간, 툇간, 횟수 여섯 개뿐이에요.",
+    "example": "상자의 개수를 세어 보자.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제30항"
+      },
+      {
+        "kind": "dict",
+        "word": "개수"
+      }
+    ]
+  },
+  {
+    "id": "sp-daega",
+    "prompt": "노력의 ___를 치렀다.",
+    "options": [
+      "대가",
+      "댓가"
+    ],
+    "answer": 0,
+    "explanation": "'대가(代價)'는 한자어끼리 만난 말이라 사이시옷을 넣지 않아요.",
+    "example": "실수의 대가가 컸다.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제30항"
+      },
+      {
+        "kind": "dict",
+        "word": "대가"
+      }
+    ]
+  },
+  {
+    "id": "sp-dwicheori",
+    "prompt": "행사 ___는 내가 맡을게.",
+    "options": [
+      "뒤처리",
+      "뒷처리"
+    ],
+    "answer": 0,
+    "explanation": "뒷말의 첫소리가 이미 거센소리(ㅊ)라 사이시옷을 넣지 않아요. '뒤풀이, 뒤편'도 같아요.",
+    "example": "뒤처리까지 깔끔하게 했다.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제30항"
+      },
+      {
+        "kind": "dict",
+        "word": "뒤처리"
+      }
+    ]
+  },
+  {
+    "id": "sp-wicheung",
+    "prompt": "___에 사는 이웃이 이사 왔다.",
+    "options": [
+      "위층",
+      "윗층"
+    ],
+    "answer": 0,
+    "explanation": "'위'와 '아래'가 맞서는 말은 '윗-'을 쓰지만, 뒷말이 된소리나 거센소리로 시작하면 '위-'로 적어요.",
+    "example": "위층 / 윗집 / 윗옷",
+    "refs": [
+      {
+        "kind": "standard",
+        "detail": "제12항"
+      },
+      {
+        "kind": "dict",
+        "word": "위층"
+      }
+    ]
+  },
+  {
+    "id": "sp-useoreun",
+    "prompt": "___을 공경해야 한다.",
+    "options": [
+      "웃어른",
+      "윗어른"
+    ],
+    "answer": 0,
+    "explanation": "'아래'와 맞서지 않는 말은 '웃-'으로 적어요. '아랫어른'이란 말이 없으니 '웃어른'이에요.",
+    "example": "웃어른께 먼저 인사드렸다.",
+    "refs": [
+      {
+        "kind": "standard",
+        "detail": "제12항"
+      },
+      {
+        "kind": "dict",
+        "word": "웃어른"
+      }
+    ]
+  },
+  {
+    "id": "sp-ottugi",
+    "prompt": "넘어져도 다시 일어나는 ___ 같은 사람.",
+    "options": [
+      "오뚝이",
+      "오뚜기"
+    ],
+    "answer": 0,
+    "explanation": "'오뚝하다'의 '오뚝'에 '-이'가 붙은 말이라 원형을 밝혀 '오뚝이'로 적어요.",
+    "example": "그는 오뚝이처럼 다시 일어섰다.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제23항"
+      },
+      {
+        "kind": "dict",
+        "word": "오뚝이"
+      }
+    ]
+  },
+  {
+    "id": "sp-kkakdugi",
+    "prompt": "설렁탕에는 ___가 잘 어울린다.",
+    "options": [
+      "깍두기",
+      "깍뚜기"
+    ],
+    "answer": 0,
+    "explanation": "'ㄱ' 받침 뒤에서 나는 된소리는 같은 소리가 겹치지 않는 한 된소리로 적지 않아요.",
+    "example": "깍두기 국물까지 다 먹었다.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제5항"
+      },
+      {
+        "kind": "dict",
+        "word": "깍두기"
+      }
+    ]
+  },
+  {
+    "id": "sp-beopseok",
+    "prompt": "아침부터 온 집안이 ___이다.",
+    "options": [
+      "법석",
+      "법썩"
+    ],
+    "answer": 0,
+    "explanation": "'ㅂ' 받침 뒤의 된소리는 된소리로 적지 않아요. '갑자기, 몹시'도 같아요.",
+    "example": "야단법석을 떨었다.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제5항"
+      },
+      {
+        "kind": "dict",
+        "word": "법석"
+      }
+    ]
+  },
+  {
+    "id": "sp-sutgarak",
+    "prompt": "___으로 국을 떠먹었다.",
+    "options": [
+      "숟가락",
+      "숫가락"
+    ],
+    "answer": 0,
+    "explanation": "'술'(밥 한 술)의 'ㄹ'이 'ㄷ'으로 바뀐 말이라 'ㄷ' 받침으로 적어요. '반짇고리, 사흗날'도 같아요.",
+    "example": "숟가락과 젓가락을 놓았다.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제29항"
+      },
+      {
+        "kind": "dict",
+        "word": "숟가락"
+      }
+    ]
+  },
+  {
+    "id": "sp-gakkai",
+    "prompt": "___ 와서 봐.",
+    "options": [
+      "가까이",
+      "가까히"
+    ],
+    "answer": 0,
+    "explanation": "끝소리가 분명히 '이'로만 나는 말은 '-이'로 적어요. '가까이, 고이, 날카로이'가 그래요.",
+    "example": "가까이 다가갔다.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제51항"
+      },
+      {
+        "kind": "dict",
+        "word": "가까이"
+      }
+    ]
+  },
+  {
+    "id": "sp-sipsio",
+    "prompt": "안녕히 가___.",
+    "options": [
+      "십시오",
+      "십시요"
+    ],
+    "answer": 0,
+    "explanation": "문장을 끝내는 말은 '-오'로 적어요. '이것은 책이요, 저것은 붓이다'처럼 문장을 이을 때만 '-요'예요.",
+    "example": "이쪽으로 오십시오.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제15항 [붙임 2]"
+      },
+      {
+        "kind": "dict",
+        "word": "-십시오",
+        "query": "십시오"
+      }
+    ]
+  },
+  {
+    "id": "sp-aniyeyo",
+    "prompt": "그건 제 잘못이 ___.",
+    "options": [
+      "아니에요",
+      "아니예요"
+    ],
+    "answer": 0,
+    "explanation": "'아니-'에 '-에요'가 붙은 말이라 '아니에요'예요. 줄여도 '아녜요'예요.",
+    "example": "그런 뜻이 아니에요.",
+    "refs": [
+      {
+        "kind": "dict",
+        "word": "-에요",
+        "query": "에요"
+      },
+      {
+        "kind": "dict",
+        "word": "아니다"
+      }
+    ]
+  },
+  {
+    "id": "sp-chireuda",
+    "prompt": "내일 시험을 ___.",
+    "options": [
+      "치른다",
+      "치룬다"
+    ],
+    "answer": 0,
+    "explanation": "기본형이 '치르다'라 '치르고, 치러, 치렀다'로 활용해요. '치루다'는 없는 말이에요.",
+    "example": "잔치를 성대하게 치렀다.",
+    "refs": [
+      {
+        "kind": "dict",
+        "word": "치르다"
+      }
+    ]
+  },
+  {
+    "id": "sp-jamgeuda",
+    "prompt": "나갈 때 문을 꼭 ___.",
+    "options": [
+      "잠가",
+      "잠궈"
+    ],
+    "answer": 0,
+    "explanation": "기본형이 '잠그다'라 '잠가, 잠갔다'로 활용해요. '잠구다'는 없는 말이에요.",
+    "example": "현관문을 잠갔다.",
+    "refs": [
+      {
+        "kind": "dict",
+        "word": "잠그다"
+      }
+    ]
+  },
+  {
+    "id": "sp-damgeuda",
+    "prompt": "올해도 김치를 ___.",
+    "options": [
+      "담갔다",
+      "담궜다"
+    ],
+    "answer": 0,
+    "explanation": "기본형이 '담그다'라 '담가, 담갔다'로 활용해요. '담구다'는 없는 말이에요.",
+    "example": "매실청을 담가 두었다.",
+    "refs": [
+      {
+        "kind": "dict",
+        "word": "담그다"
+      }
+    ]
+  },
+  {
+    "id": "sp-samgada",
+    "prompt": "실내에서는 흡연을 ___ 주세요.",
+    "options": [
+      "삼가",
+      "삼가해"
+    ],
+    "answer": 0,
+    "explanation": "기본형이 '삼가다'라 '삼가, 삼가고, 삼갔다'로 활용해요. '삼가하다'는 없는 말이에요.",
+    "example": "말을 삼가는 게 좋겠다.",
+    "refs": [
+      {
+        "kind": "dict",
+        "word": "삼가다"
+      }
+    ]
+  },
+  {
+    "id": "sp-seoseumda",
+    "prompt": "그는 ___ 반대 의견을 말했다.",
+    "options": [
+      "서슴지 않고",
+      "서슴치 않고"
+    ],
+    "answer": 0,
+    "explanation": "기본형이 '서슴다'라 '서슴지'예요. '-하지'가 줄어든 말이 아니라서 '치'가 되지 않아요.",
+    "example": "서슴지 말고 물어보세요.",
+    "refs": [
+      {
+        "kind": "dict",
+        "word": "서슴다"
+      }
+    ]
+  },
+  {
+    "id": "sp-geothida",
+    "prompt": "해가 뜨자 안개가 ___ 하늘이 맑아졌다.",
+    "options": [
+      "걷히고",
+      "거치고"
+    ],
+    "answer": 0,
+    "explanation": "구름이나 안개가 흩어져 없어지는 건 '걷다'의 피동사 '걷히다'예요. 어디를 지나거나 단계를 밟는 건 '거치다'예요.",
+    "example": "안개가 걷혔다. / 대전을 거쳐 부산으로 갔다.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제57항"
+      },
+      {
+        "kind": "dict",
+        "word": "걷히다"
+      }
+    ]
+  },
+  {
+    "id": "sp-geotjapda",
+    "prompt": "불길이 ___ 수 없이 번졌다.",
+    "options": [
+      "걷잡을",
+      "겉잡을"
+    ],
+    "answer": 0,
+    "explanation": "'걷잡다'는 한 방향으로 치우쳐 흘러가는 것을 붙잡는다는 뜻, '겉잡다'는 겉으로 보고 대강 어림한다는 뜻이에요.",
+    "example": "겉잡아도 이틀은 걸리겠다.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제57항"
+      }
+    ]
+  },
+  {
+    "id": "sp-batchida",
+    "prompt": "비가 와서 우산을 ___ 들었다.",
+    "options": [
+      "받쳐",
+      "바쳐",
+      "받혀"
+    ],
+    "answer": 0,
+    "explanation": "우산이나 그릇을 아래에서 위로 들어 올리는 건 '받치다'예요. '바치다'는 드리는 것, '받히다'는 부딪히는 거예요.",
+    "example": "쟁반을 받쳐 들었다. / 소에게 받혔다.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제57항"
+      }
+    ]
+  },
+  {
+    "id": "sp-jorida",
+    "prompt": "생선을 간장에 ___.",
+    "options": [
+      "조렸다",
+      "졸였다"
+    ],
+    "answer": 0,
+    "explanation": "양념이 배어들게 재료를 국물에 넣고 바짝 끓이는 건 '조리다'예요. '졸이다'는 국물 양을 줄이거나 마음을 태울 때 써요.",
+    "example": "찌개를 졸였다. / 마음을 졸이며 기다렸다.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제57항"
+      },
+      {
+        "kind": "dict",
+        "word": "졸이다"
+      }
+    ]
+  },
+  {
+    "id": "sp-jeorida",
+    "prompt": "김장하려고 배추를 소금에 ___.",
+    "options": [
+      "절였다",
+      "저렸다"
+    ],
+    "answer": 0,
+    "explanation": "소금이나 식초에 담가 간이 배게 하는 건 '절이다', 오래 앉아 감각이 둔해지는 건 '저리다'예요.",
+    "example": "오래 앉아 있었더니 다리가 저리다.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제57항"
+      }
+    ]
+  },
+  {
+    "id": "sp-anchida",
+    "prompt": "저녁 하려고 밥을 ___.",
+    "options": [
+      "안쳤다",
+      "앉혔다"
+    ],
+    "answer": 0,
+    "explanation": "밥을 지으려고 솥에 쌀을 넣고 불에 올리는 건 '안치다'예요. '앉히다'는 사람을 앉게 하는 거예요.",
+    "example": "아이를 의자에 앉혔다.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제57항"
+      }
+    ]
+  },
+  {
+    "id": "sp-sikhida",
+    "prompt": "산책하면서 머리 좀 ___ 올게.",
+    "options": [
+      "식히고",
+      "시키고"
+    ],
+    "answer": 0,
+    "explanation": "더운 기를 없애거나 열이 오른 생각을 가라앉히는 건 '식다'에서 온 '식히다'예요. '시키다'는 무엇을 하게 하는 거예요.",
+    "example": "국이 뜨거우니 식혀 드세요. / 동생에게 심부름을 시켰다.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제57항"
+      },
+      {
+        "kind": "dict",
+        "word": "식히다"
+      }
+    ]
+  },
+  {
+    "id": "sp-naerora",
+    "prompt": "그는 업계에서 ___하는 전문가다.",
+    "options": [
+      "내로라",
+      "내노라"
+    ],
+    "answer": 0,
+    "explanation": "'내로라하다'는 '어떤 분야를 대표할 만하다'라는 뜻이에요. '내노라하다'는 사전에 없는 말이니 '로'로 적어요.",
+    "example": "내로라하는 선수들이 모였다.",
+    "refs": [
+      {
+        "kind": "dict",
+        "word": "내로라하다"
+      }
+    ]
+  },
+  {
+    "id": "sp-jjagipgi",
+    "prompt": "남의 글을 ___해서 보고서를 썼다.",
+    "options": [
+      "짜깁기",
+      "짜집기"
+    ],
+    "answer": 0,
+    "explanation": "해진 천을 짜서 깁는 일에서 온 말이라 '짜깁기'예요. '깁다'(바느질하다)를 떠올리면 쉬워요.",
+    "example": "여러 기사를 짜깁기한 글",
+    "refs": [
+      {
+        "kind": "dict",
+        "word": "짜깁기"
+      }
+    ]
+  },
+  {
+    "id": "sp-dakdal",
+    "prompt": "왜 그렇게 아이를 ___해?",
+    "options": [
+      "닦달",
+      "닥달"
+    ],
+    "answer": 0,
+    "explanation": "'닦달'은 남을 단단히 윽박질러서 혼내는 거예요. 받침은 'ㄱ'이 아니라 'ㄲ'이에요.",
+    "example": "마감을 지키라고 닦달했다.",
+    "refs": [
+      {
+        "kind": "dict",
+        "word": "닦달"
+      }
+    ]
+  },
+  {
+    "id": "sp-noejoljung",
+    "prompt": "할머니가 ___으로 쓰러지셨다.",
+    "options": [
+      "뇌졸중",
+      "뇌졸증"
+    ],
+    "answer": 0,
+    "explanation": "'졸중(卒中)'은 뇌중풍을 한방에서 이르는 말이에요. 증상의 '증(症)'이 아니라 중풍의 '중(中)'을 떠올리면 쉬워요.",
+    "example": "뇌졸중은 빨리 병원에 가야 한다.",
+    "refs": [
+      {
+        "kind": "dict",
+        "word": "뇌졸중"
+      }
+    ]
+  },
+  {
+    "id": "sp-mureupsseuda",
+    "prompt": "위험을 ___ 아이를 구했다.",
+    "options": [
+      "무릅쓰고",
+      "무릎쓰고"
+    ],
+    "answer": 0,
+    "explanation": "'무릅쓰다'는 힘든 일을 참고 견디는 거예요. 몸의 '무릎'과는 관계없어요.",
+    "example": "반대를 무릅쓰고 결혼했다.",
+    "refs": [
+      {
+        "kind": "dict",
+        "word": "무릅쓰다"
+      }
+    ]
+  },
+  {
+    "id": "sp-tongjjae",
+    "prompt": "수박을 ___로 샀다.",
+    "options": [
+      "통째",
+      "통채"
+    ],
+    "answer": 0,
+    "explanation": "나누지 않은 덩어리 전부를 뜻하는 말은 '통째'예요. '-째'는 '그대로, 전부'를 뜻해요.",
+    "example": "생선을 통째로 구웠다. / 뿌리째 뽑았다.",
+    "refs": [
+      {
+        "kind": "dict",
+        "word": "통째"
+      }
+    ]
+  },
+  {
+    "id": "sp-biroso",
+    "prompt": "그제야 ___ 이해가 됐다.",
+    "options": [
+      "비로소",
+      "비로서"
+    ],
+    "answer": 0,
+    "explanation": "'비로소'는 '어느 일이 있고 나서야 처음으로'라는 뜻의 부사예요. 조사 '-로서'와 헷갈리지 마세요.",
+    "example": "직접 해 보고 비로소 알았다.",
+    "refs": [
+      {
+        "kind": "dict",
+        "word": "비로소"
+      }
+    ]
+  },
+  {
+    "id": "sp-daneonkeondae",
+    "prompt": "___ 그 일은 성공할 것이다.",
+    "options": [
+      "단언컨대",
+      "단언컨데"
+    ],
+    "answer": 0,
+    "explanation": "'단언하건대'에서 '하'의 'ㅏ'가 줄고 'ㅎ'이 '-건대'의 'ㄱ'과 어울려 '컨대'가 됐어요. 어미가 '-건대'라서 '데'가 아니라 '대'예요.",
+    "example": "단언컨대 이보다 좋은 기회는 없다.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제40항"
+      },
+      {
+        "kind": "dict",
+        "word": "단언하다"
+      }
+    ]
+  },
+  {
+    "id": "sp-seungnak",
+    "prompt": "부모님의 ___을 받았다.",
+    "options": [
+      "승낙",
+      "승락"
+    ],
+    "answer": 0,
+    "explanation": "한자 '諾'의 본음은 '낙'이에요. '수락, 쾌락'처럼 속음 '락'으로 읽는 말도 있지만 '승낙'은 본음대로 적어요.",
+    "example": "흔쾌히 승낙했다.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제52항"
+      },
+      {
+        "kind": "dict",
+        "word": "승낙"
+      }
+    ]
+  },
+  {
+    "id": "sp-yukgaejang",
+    "prompt": "점심으로 ___을 먹었다.",
+    "options": [
+      "육개장",
+      "육계장"
+    ],
+    "answer": 0,
+    "explanation": "'육개장'은 사전 원어가 '肉개醬'으로, 고기 '육(肉)'에 개장국의 '개장'이 붙은 말이에요. 닭 '계(鷄)'와는 관계없어서 '계'로 적지 않아요.",
+    "example": "얼큰한 육개장 한 그릇",
+    "refs": [
+      {
+        "kind": "dict",
+        "word": "육개장"
+      },
+      {
+        "kind": "dict",
+        "word": "개장"
+      }
+    ]
+  },
+  {
+    "id": "sp-jjigae",
+    "prompt": "된장___가 맛있게 끓었다.",
+    "options": [
+      "찌개",
+      "찌게"
+    ],
+    "answer": 0,
+    "explanation": "'찌개'가 표준어이고 '찌게'는 사전에 없는 표기예요. '김치찌개, 부대찌개'처럼 끝 글자는 'ㅐ'로 적어요.",
+    "example": "김치찌개를 끓였다.",
+    "refs": [
+      {
+        "kind": "dict",
+        "word": "찌개"
+      }
+    ]
+  },
+  {
+    "id": "sp-guremnarut",
+    "prompt": "아빠의 ___이 덥수룩하다.",
+    "options": [
+      "구레나룻",
+      "구렛나루"
+    ],
+    "answer": 0,
+    "explanation": "귀밑에서 턱까지 난 수염은 '구레나룻'이에요. 받침 'ㅅ'까지 적어요.",
+    "example": "구레나룻을 다듬었다.",
+    "refs": [
+      {
+        "kind": "dict",
+        "word": "구레나룻"
+      }
+    ]
+  },
+  {
+    "id": "sp-seolleda",
+    "prompt": "내일 여행 갈 생각에 마음이 ___.",
+    "options": [
+      "설렌다",
+      "설레인다"
+    ],
+    "answer": 0,
+    "explanation": "기본형이 '설레다'라 '설레고, 설렌다, 설렘'이에요. '설레이다'는 없는 말이에요.",
+    "example": "첫 출근의 설렘",
+    "refs": [
+      {
+        "kind": "dict",
+        "word": "설레다"
+      }
+    ]
   }
 ]
