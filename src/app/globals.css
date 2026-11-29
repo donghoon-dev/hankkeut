@@ -1,24 +1,24 @@
 @import "tailwindcss";
 
-/* 디자인 토큰: docs/product/design.md 참고 */
+/* 디자인 토큰: docs/product/design.md 참고 (밝은·어두운 모드 모두 WCAG AA 4.5:1 이상) */
 :root {
   --bg: #faf7f2;
   --surface: #ffffff;
   --ink: #2a2521;
-  --muted: #8a8178;
+  --muted: #6b625b;
   --line: #ece5da;
-  --accent: #c8643b;
+  --accent: #ad4822;
   --accent-ink: #ffffff;
-  --accent-soft: #f6e7de;
-  --good: #3e7f45;
+  --accent-soft: #faeee7;
+  --good: #296930;
   --good-soft: #e6f0e1;
-  --bad: #c24e3f;
+  --bad: #a8382a;
   --bad-soft: #f8e3df;
   --grass-0: #ede7dc;
-  --grass-1: #cfe3c4;
-  --grass-2: #9cc98f;
-  --grass-3: #67a862;
-  --grass-4: #3e7f45;
+  --grass-1: #9fd08a;
+  --grass-2: #6db45c;
+  --grass-3: #459042;
+  --grass-4: #296930;
 }
 
 @media (prefers-color-scheme: dark) {

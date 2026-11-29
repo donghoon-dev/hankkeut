@@ -1,10 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { CATEGORY_LABEL, type Question } from "@/data/types";
 import type { Answer } from "@/lib/progress";
 import { reportUrl } from "@/lib/report";
 import { shuffleOptions } from "@/lib/session";
+import { spacingDiff } from "@/lib/text";
 
 /** 문제 한 칸. retry는 틀린 문제를 학습 끝에 한 번 더 푸는 것이라 기록에 남지 않는다. */
 interface Item {
@@ -14,15 +15,31 @@ interface Item {
 
 interface Props {
   set: Question[];
+  confirmQuit: boolean;
+  onMarkDirty: () => void;
   onFinish: (answers: Answer[]) => void;
-  onQuit: () => void;
+  onRequestQuit: () => void;
+  onCancelQuit: () => void;
+  onConfirmQuit: () => void;
 }
 
-export function Quiz({ set, onFinish, onQuit }: Props) {
+export function Quiz({
+  set,
+  confirmQuit,
+  onMarkDirty,
+  onFinish,
+  onRequestQuit,
+  onCancelQuit,
+  onConfirmQuit,
+}: Props) {
   const [items, setItems] = useState<Item[]>(() => set.map((q) => ({ q, retry: false })));
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
   const [answers, setAnswers] = useState<Answer[]>([]);
+  const promptRef = useRef<HTMLHeadingElement | null>(null);
+  const feedbackRef = useRef<HTMLElement | null>(null);
+  const nextBtnRef = useRef<HTMLButtonElement | null>(null);
+
   const { q, retry } = items[index];
   const answered = selected !== null;
   const atEnd = index === items.length - 1;
@@ -32,13 +49,21 @@ export function Quiz({ set, onFinish, onQuit }: Props) {
   const isLast = atEnd && !addsRetry;
   const answer = answers.find((a) => a.id === q.id);
 
+  // 본 학습(6문제)과 재풀이 진행률을 따로 계산해 100%에서 막대가 줄어들지 않게 한다.
+  const mainCount = set.length;
+  const retryCount = items.length - mainCount;
+  const stepIndex = retry ? index - mainCount : index;
+  const stepTotal = retry ? retryCount : mainCount;
+  const progressPct = ((stepIndex + (answered ? 1 : 0)) / stepTotal) * 100;
+
   const choose = useCallback(
     (i: number) => {
       if (selected !== null || i >= q.options.length) return;
       setSelected(i);
+      onMarkDirty();
       if (!retry) setAnswers((a) => [...a, { id: q.id, correct: i === q.answer, chosen: q.options[i] }]);
     },
-    [q, retry, selected],
+    [onMarkDirty, q, retry, selected],
   );
 
   const toggleUnsure = () =>
@@ -59,29 +84,56 @@ export function Quiz({ set, onFinish, onQuit }: Props) {
     window.scrollTo({ top: 0 });
   }, [addsRetry, answers, isLast, onFinish, selected, set, wrongIds]);
 
+  // 다음 문제로 넘어갈 때 포커스가 body로 떨어지지 않게 문제 제목으로 옮긴다.
+  useEffect(() => {
+    if (index > 0) promptRef.current?.focus({ preventScroll: true });
+  }, [index]);
+
+  // 320px 같은 작은 화면에서 답을 고른 뒤 해설이 하단 버튼에 가리지 않게 살짝 스크롤한다.
+  useEffect(() => {
+    if (!answered) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    feedbackRef.current?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "nearest" });
+  }, [answered]);
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (confirmQuit) {
+        if (e.key === "Escape") onCancelQuit();
+        return;
+      }
       const n = Number(e.key);
-      if (n >= 1 && n <= 4) choose(n - 1);
-      else if (e.key === "Enter" && answered) {
+      if (n >= 1 && n <= 4) {
+        choose(n - 1);
+      } else if (e.key === "Enter" && answered) {
+        // 해설 안의 버튼("헷갈렸어요")이나 링크("근거", "신고")에 포커스가 있으면 그 동작을 방해하지 않는다.
+        const interactive = e.target instanceof HTMLElement ? e.target.closest("a, button") : null;
+        if (interactive && interactive !== nextBtnRef.current) return;
         e.preventDefault();
         next();
-      } else if (e.key === "Escape") onQuit();
+      } else if (e.key === "Escape") {
+        onRequestQuit();
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [answered, choose, next, onQuit]);
+  }, [answered, choose, confirmQuit, next, onCancelQuit, onRequestQuit]);
 
   const correct = selected === q.answer;
+  const liveMessage = answered ? (correct ? "정답이에요." : `틀렸어요. 정답은 ${q.options[q.answer]}`) : "";
 
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col px-5 pt-[max(env(safe-area-inset-top),1rem)] pb-32">
-      <div className="flex items-center gap-3 py-3">
+      <p className="sr-only" aria-live="polite" aria-atomic="true">
+        {liveMessage}
+      </p>
+
+      <div className="flex items-center gap-3 py-2.5">
         <button
-          onClick={onQuit}
+          onClick={onRequestQuit}
           aria-label="그만하기"
-          className="-ml-2 grid size-10 place-items-center rounded-full text-muted transition hover:bg-surface"
+          className="-ml-2 grid size-11 shrink-0 place-items-center rounded-full text-muted transition hover:bg-surface"
         >
           <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden>
             <path d="M4 4l10 10M14 4L4 14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
@@ -90,13 +142,41 @@ export function Quiz({ set, onFinish, onQuit }: Props) {
         <div className="h-2 flex-1 overflow-hidden rounded-full bg-line" aria-hidden>
           <div
             className="h-full rounded-full bg-accent transition-[width] duration-500 ease-out"
-            style={{ width: `${((index + (answered ? 1 : 0)) / items.length) * 100}%` }}
+            style={{ width: `${progressPct}%` }}
           />
         </div>
-        <span className="w-9 text-right text-xs tabular-nums text-muted">
-          {index + 1}/{items.length}
+        <span className="shrink-0 text-right text-xs tabular-nums text-muted">
+          {retry ? `한 번 더 ${stepIndex + 1}/${stepTotal}` : `${stepIndex + 1}/${stepTotal}`}
         </span>
       </div>
+
+      {confirmQuit && (
+        <div
+          role="alertdialog"
+          aria-labelledby="quit-title"
+          className="animate-rise mt-2 rounded-2xl border border-line bg-surface p-4 shadow-[0_1px_0_var(--line)]"
+        >
+          <p id="quit-title" className="text-[15px] font-medium">
+            이번 학습을 그만둘까요?
+          </p>
+          <p className="mt-1 text-[13px] text-muted">지금까지 푼 답은 기록되지 않아요.</p>
+          <div className="mt-3 flex gap-2">
+            <button
+              onClick={onCancelQuit}
+              autoFocus
+              className="min-h-11 flex-1 rounded-xl bg-ink px-4 text-sm font-medium text-bg transition active:scale-[0.99]"
+            >
+              계속 풀기
+            </button>
+            <button
+              onClick={onConfirmQuit}
+              className="min-h-11 flex-1 rounded-xl border border-line px-4 text-sm font-medium text-muted transition hover:text-ink"
+            >
+              그만두기
+            </button>
+          </div>
+        </div>
+      )}
 
       <div key={`${q.id}-${retry}`} className="animate-rise">
         <div className="mt-4 flex flex-wrap gap-1.5">
@@ -109,7 +189,7 @@ export function Quiz({ set, onFinish, onQuit }: Props) {
             </span>
           )}
         </div>
-        <h2 className="mt-4 font-serif text-[22px] leading-[1.6]">
+        <h2 ref={promptRef} tabIndex={-1} className="mt-4 font-serif text-[22px] leading-[1.6] outline-none">
           <Prompt text={q.prompt} fill={answered ? q.options[q.answer] : null} />
         </h2>
 
@@ -127,12 +207,12 @@ export function Quiz({ set, onFinish, onQuit }: Props) {
                 key={opt}
                 onClick={() => choose(i)}
                 disabled={answered}
-                className={`flex items-center gap-3 rounded-2xl border px-4 py-4 text-left text-[17px] transition active:scale-[0.99] ${
+                className={`flex min-h-14 items-center gap-3 rounded-2xl border px-4 py-4 text-left text-[17px] transition active:scale-[0.99] ${
                   {
                     idle: "border-line bg-surface hover:border-accent/50",
                     right: "border-good bg-good-soft text-good font-medium",
                     wrong: "border-bad bg-bad-soft text-bad",
-                    dim: "border-line bg-surface opacity-50",
+                    dim: "border-line bg-surface opacity-55",
                   }[state]
                 }`}
               >
@@ -144,7 +224,13 @@ export function Quiz({ set, onFinish, onQuit }: Props) {
                 >
                   {state === "right" ? "✓" : state === "wrong" ? "✕" : i + 1}
                 </span>
-                <span>{opt}</span>
+                <span>
+                  {answered && q.category === "spacing" ? (
+                    <SpacingOption text={opt} allOptions={q.options} />
+                  ) : (
+                    opt
+                  )}
+                </span>
               </button>
             );
           })}
@@ -152,6 +238,7 @@ export function Quiz({ set, onFinish, onQuit }: Props) {
 
         {answered && (
           <Feedback
+            ref={feedbackRef}
             q={q}
             correct={correct}
             chosen={q.options[selected]}
@@ -164,8 +251,8 @@ export function Quiz({ set, onFinish, onQuit }: Props) {
       {answered && (
         <div className="fixed inset-x-0 bottom-0 bg-gradient-to-t from-bg via-bg to-transparent px-5 pt-8 pb-[max(env(safe-area-inset-bottom),1.25rem)]">
           <button
+            ref={nextBtnRef}
             onClick={next}
-            autoFocus
             className="animate-rise mx-auto block w-full max-w-md rounded-2xl bg-ink py-4 text-[17px] font-semibold text-bg transition active:scale-[0.98]"
           >
             {isLast ? "결과 보기" : addsRetry ? "틀린 문제 한 번 더" : "다음"}
@@ -173,6 +260,37 @@ export function Quiz({ set, onFinish, onQuit }: Props) {
         </div>
       )}
     </main>
+  );
+}
+
+/** 띄어쓰기 문제에서 답을 고른 뒤 보기 간 띄어쓰기 차이를 교정 기호(∨/‿)로 드러낸다. */
+function SpacingOption({ text, allOptions }: { text: string; allOptions: string[] }) {
+  const parts = spacingDiff(text, allOptions);
+  if (!parts) return text;
+  return (
+    <>
+      {parts.map((part, i) => {
+        if (part.kind === "text") return <span key={i}>{part.text}</span>;
+        if (part.kind === "space") {
+          return (
+            <span key={i}>
+              {" "}
+              <span
+                aria-hidden
+                className="inline-block rounded bg-current/12 px-1 text-[12px] font-semibold leading-none align-baseline"
+              >
+                ∨
+              </span>{" "}
+            </span>
+          );
+        }
+        return (
+          <span key={i} aria-hidden className="mx-[1px] inline-block text-[12px] opacity-75">
+            ‿
+          </span>
+        );
+      })}
+    </>
   );
 }
 
@@ -198,6 +316,7 @@ function Prompt({ text, fill }: { text: string; fill: string | null }) {
 }
 
 interface FeedbackProps {
+  ref: React.Ref<HTMLElement>;
   q: Question;
   correct: boolean;
   chosen: string;
@@ -206,18 +325,21 @@ interface FeedbackProps {
   onUnsure: () => void;
 }
 
-function Feedback({ q, correct, chosen, unsure, onUnsure }: FeedbackProps) {
+function Feedback({ ref, q, correct, chosen, unsure, onUnsure }: FeedbackProps) {
   return (
-    <section className="animate-rise mt-6 rounded-3xl bg-surface p-5 shadow-[0_1px_0_var(--line)]" aria-live="polite">
-      <div className="flex items-start justify-between gap-3">
-        <p className={`pt-1.5 font-semibold ${correct ? "text-good" : "text-bad"}`}>
+    <section
+      ref={ref}
+      className="animate-rise mt-6 scroll-mb-32 rounded-3xl bg-surface p-5 shadow-[0_1px_0_var(--line)]"
+    >
+      <div className="flex items-center justify-between gap-3">
+        <p className={`font-semibold ${correct ? "text-good" : "text-bad"}`}>
           {correct ? "정답이에요" : `정답은 '${q.options[q.answer]}'`}
         </p>
         {unsure !== null && (
           <button
             onClick={onUnsure}
             aria-pressed={unsure}
-            className={`min-h-9 shrink-0 rounded-full border px-3 text-[13px] transition ${
+            className={`min-h-11 shrink-0 rounded-full border px-3.5 text-[13px] transition ${
               unsure ? "border-accent bg-accent-soft text-accent" : "border-line text-muted hover:border-accent/50"
             }`}
           >
@@ -253,14 +375,14 @@ function Feedback({ q, correct, chosen, unsure, onUnsure }: FeedbackProps) {
 
       <div className="mt-4">
         <p className="text-xs text-muted">근거</p>
-        <ul className="mt-1.5 flex flex-wrap gap-1.5">
+        <ul className="mt-1.5 flex flex-wrap gap-2">
           {q.refs.map((r) => (
             <li key={r.source + r.detail}>
               <a
                 href={r.url}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-line px-3 py-1.5 text-[13px] transition hover:border-accent/60"
+                className="inline-flex min-h-11 items-center gap-1 whitespace-nowrap rounded-full border border-line px-3.5 text-[13px] transition hover:border-accent/60"
               >
                 {r.source} {r.detail}
                 <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden className="text-muted">
@@ -272,13 +394,13 @@ function Feedback({ q, correct, chosen, unsure, onUnsure }: FeedbackProps) {
         </ul>
       </div>
 
-      <p className="mt-5 border-t border-line pt-4 text-[13px] text-muted">
+      <p className="mt-4 border-t border-line pt-2 text-[13px] text-muted">
         답이나 해설이 이상한가요?{" "}
         <a
           href={reportUrl(q, chosen)}
           target="_blank"
           rel="noreferrer"
-          className="font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-accent"
+          className="inline-flex min-h-11 items-center font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-accent"
         >
           이 문제 신고하기
         </a>

@@ -72,11 +72,15 @@ export function InstallHint() {
         )}
       </p>
       {mode === "prompt" && (
-        <button onClick={install} className="rounded-full bg-ink px-3.5 py-1.5 text-[13px] font-medium text-bg">
+        <button onClick={install} className="min-h-11 shrink-0 rounded-full bg-ink px-4 text-[13px] font-medium text-bg">
           설치
         </button>
       )}
-      <button onClick={dismiss} aria-label="안내 닫기" className="text-muted">
+      <button
+        onClick={dismiss}
+        aria-label="안내 닫기"
+        className="-mr-2 grid size-11 shrink-0 place-items-center rounded-full text-muted transition hover:bg-surface"
+      >
         ✕
       </button>
     </div>
