@@ -11,7 +11,7 @@ export const STANDARD_RULES_URL =
 export type RawRef =
   | { kind: "rule"; detail: string }
   | { kind: "standard"; detail: string }
-  | { kind: "dict"; word: string };
+  | { kind: "dict"; word: string; query?: string };
 
 export function resolveRef(ref: RawRef): Reference {
   switch (ref.kind) {
@@ -23,7 +23,8 @@ export function resolveRef(ref: RawRef): Reference {
       return {
         source: "표준국어대사전",
         detail: `'${ref.word}'`,
-        url: `https://kdict.korean.go.kr/standard/search/searchResult.do?searchKeyword=${encodeURIComponent(ref.word)}`,
+        // '-데' 같은 어미는 하이픈째 검색하면 0건이라 검색어(query)를 따로 둔다.
+        url: `https://kdict.korean.go.kr/standard/search/searchResult.do?searchKeyword=${encodeURIComponent(ref.query ?? ref.word)}`,
       };
   }
 }

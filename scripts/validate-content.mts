@@ -56,6 +56,9 @@ for (const [category, prefix] of Object.entries(FILES)) {
       for (const r of refs as Raw[]) {
         if (!REF_KINDS.has(String(r.kind))) fail(`알 수 없는 출처 종류: ${String(r.kind)}`);
         if (r.kind === "dict" ? !isStr(r.word) : !isStr(r.detail)) fail("출처 내용이 비어 있음");
+        if (r.kind === "dict" && /^-/.test(String(r.query ?? r.word))) {
+          fail("사전 검색어가 하이픈으로 시작하면 결과가 0건. query에 하이픈 없는 검색어를 적을 것");
+        }
       }
     }
 
