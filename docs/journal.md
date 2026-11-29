@@ -26,4 +26,4 @@
 - 화면 마찰·접근성 개선(첫 리뷰 3순위): 밝은 모드 WCAG AA 대비 및 잔디 1단계 보정, History API 뒤로 가기·진행 중 그만두기 확인 배너, 320px 해설 자동 스크롤 및 스크린리더 포커스·라이브 리전 보강, 전역 `Enter`가 해설 버튼·링크를 가로채던 버그 수정, 재풀이 진행률 분리, 44px 터치 영역 확보, 띄어쓰기 보기 교정 기호(`∨`/`‿`) 강조.
 - 출처 조항 바로가기: 국립국어원 원문 HTML에서 「한글 맞춤법」 제1~57항과 「표준어 사정 원칙」 제1~26항의 `#a번호` 앵커를 추출해 `src/data/refs.ts`에 연결하고 전체 문항 테스트 추가.
 - 콘솔 설정 완료: Supabase URL Configuration, Vercel 환경 변수 2개·재배포, Google Cloud OAuth Web 클라이언트(`hankkeut`) 생성 및 Supabase Google Provider 활성화 완료. 배포 사이트에 "기록 지키기" 카드 노출 확인.
-- 앱 이름을 표준국어대사전 띄어쓰기 기준 `한 끗`으로 확정(`src/lib/brand.ts`)하고 `/privacy` 개인정보처리방침 페이지 추가(홈 하단·계정 카드 연결).
+- 앱 이름을 표준국어대사전 띄어쓰기 기준 `한 끗`으로 확정(`src/lib/brand.ts`)하고 `/privacy` 개인정보처리방침 페이지 추가(홈 하단·계정 카드 연결). Google Auth Platform Branding(`한 끗`, `/privacy`) 갱신 및 `Publish app`(`In production`) 완료, 실서비스 반영 확인.
