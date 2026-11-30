@@ -6,6 +6,8 @@ import { supabase } from "./supabase";
 export interface QuestionStat {
   attempts: number;
   wrongCount: number;
+  /** 맞혔지만 "헷갈렸어요"를 누른 수. 0003 마이그레이션 전이면 없다. */
+  unsureCount?: number;
   bookmarkCount: number;
 }
 
@@ -34,12 +36,13 @@ export function wrongRate(stat: QuestionStat | undefined): number | null {
 /**
  * 새 문제 출제 우선순위 가중치(0.25 ~ 2.5). (docs/adr/0011)
  * - 표본 < 20: 중립(1.0)
+ * - 정답률은 "헷갈렸어요"로 맞힌 답을 빼고 센다(찍어서 맞힌 것은 아는 것이 아니다).
  * - 정답률 90% 이상(너무 쉬움): × 0.35 / 80% 이상: × 0.70 / 80% 미만: × 1.25
  * - 즐겨찾기(☆ 담기) 비율이 높을수록 최대 × 1.8까지 가산
  */
 export function freshWeight(stat: QuestionStat | undefined): number {
   if (!stat || stat.attempts < MIN_ATTEMPTS_PRIORITY) return 1;
-  const accuracy = 1 - stat.wrongCount / stat.attempts;
+  const accuracy = 1 - (stat.wrongCount + (stat.unsureCount ?? 0)) / stat.attempts;
   const difficulty = accuracy >= 0.9 ? 0.35 : accuracy >= 0.8 ? 0.7 : 1.25;
   const bookmarkRate = stat.bookmarkCount / stat.attempts;
   const popularity = 1 + Math.min(bookmarkRate * 4, 0.8);
@@ -85,20 +88,23 @@ export async function refreshStatsCache(force = false): Promise<void> {
 
   fetching = true;
   try {
-    const { data, error } = await sb
-      .from("question_stats")
-      .select("question_id,attempts,wrong_count,bookmark_count");
+    // 0003 마이그레이션(unsure_count) 전이면 그 열 없이 다시 읽는다.
+    let res = await sb.from("question_stats").select("question_id,attempts,wrong_count,unsure_count,bookmark_count");
+    if (res.error) res = await sb.from("question_stats").select("question_id,attempts,wrong_count,bookmark_count");
+    const { data, error } = res;
     if (error || !data) return;
     const next: QuestionStatsMap = {};
     for (const row of data as {
       question_id: string;
       attempts: number;
       wrong_count: number;
+      unsure_count?: number;
       bookmark_count: number;
     }[]) {
       next[row.question_id] = {
         attempts: row.attempts,
         wrongCount: row.wrong_count,
+        unsureCount: row.unsure_count ?? 0,
         bookmarkCount: row.bookmark_count,
       };
     }

@@ -65,6 +65,10 @@ export function EndlessQuiz({
     [onMarkDirty, q, selected],
   );
 
+  // 맞혔지만 찍은 문제는 연속 기록에는 넣되, 복습 간격은 늘리지 않는다.
+  const toggleUnsure = () =>
+    setAnswers((list) => list.map((a) => (a.id === q.id ? { ...a, unsure: !a.unsure } : a)));
+
   const next = useCallback(() => {
     if (selected === null) return;
     if (!correct) {
@@ -241,8 +245,8 @@ export function EndlessQuiz({
             q={q}
             correct={correct}
             chosen={q.options[selected]}
-            unsure={null}
-            onUnsure={() => {}}
+            unsure={correct ? Boolean(answers.find((a) => a.id === q.id)?.unsure) : null}
+            onUnsure={toggleUnsure}
           />
         )}
       </div>

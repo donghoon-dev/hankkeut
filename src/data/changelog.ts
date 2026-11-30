@@ -12,6 +12,16 @@ export interface ReleaseNote {
 /** 최신 버전이 맨 위. package.json의 version 및 CHANGELOG.md와 일치해야 한다. */
 export const RELEASES: ReleaseNote[] = [
   {
+    version: "0.6.3",
+    date: "2026-11-30",
+    title: "찍어서 맞힌 문제 표시",
+    items: [
+      "맞힌 뒤 해설 맨 위에 \"찍어서 맞혔나요?\"가 보여요. '헷갈렸어요'를 누르면 맞혀도 곧 다시 나와요.",
+      "끝까지 도전 모드에서도 '헷갈렸어요'를 누를 수 있어요. 연속 기록은 그대로 이어져요.",
+      "찍어서 맞힌 답은 문제 난이도를 계산할 때 맞힌 것으로 치지 않아요.",
+    ],
+  },
+  {
     version: "0.6.2",
     date: "2026-11-30",
     title: "500문제 돌파",

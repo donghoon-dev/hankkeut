@@ -26,4 +26,11 @@ describe("stats", () => {
     expect(popular).toBeGreaterThan(tricky);
     expect(popular).toBeLessThanOrEqual(2.5);
   });
+
+  it("헷갈렸어요로 맞힌 답은 정답률에서 빼서 쉬운 문제로 잡히지 않게 한다", () => {
+    // 틀림 2 + 찍어서 맞힘 14 → 실제 정답률 60% → 1.25
+    expect(freshWeight({ attempts: 40, wrongCount: 2, unsureCount: 14, bookmarkCount: 0 })).toBeCloseTo(1.25, 2);
+    // 화면 오답률은 틀린 답만 센다
+    expect(wrongRate({ attempts: 40, wrongCount: 2, unsureCount: 14, bookmarkCount: 0 })).toBe(5);
+  });
 });

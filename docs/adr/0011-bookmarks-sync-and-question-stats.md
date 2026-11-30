@@ -37,7 +37,7 @@
   - 복습(Leitner 간격 반복) 규칙은 그대로 유지하고, **처음 보는 문제(`fresh`) 후보의 순서**에만 가중치 비복원 추출(Efraimidis-Spirakis 알고리즘: 각 후보 $i$에 키 $k_i = u_i^{1/w_i}$, $u_i \sim U(0,1)$를 매겨 내림차순 정렬)을 적용한다.
   - **`attempts < 20`** 인 문제는 표본이 충분하지 않으므로 기본 가중치 `1.0`을 쓴다.
   - **`attempts >= 20`** 일 때:
-    - 정답률 `accuracy = 1 - wrongCount / attempts`:
+    - 정답률 `accuracy = 1 - (wrongCount + unsureCount) / attempts`. "헷갈렸어요"로 맞힌 답은 아는 것으로 치지 않는다(2026-11-30 추가, `0003`). 화면의 오답률 배지는 틀린 답만 센다:
       - `accuracy >= 0.90` (너무 쉬운 문제): `× 0.35` (우선순위 대폭 하향)
       - `accuracy >= 0.80` (다소 쉬운 문제): `× 0.70`
       - `accuracy < 0.80` (헷갈리는 문제): `× 1.25`
@@ -51,4 +51,5 @@
 - 개인 학습 기록의 RLS 경계를 깨지 않고도 모든 사용자(비회원 포함)가 문제별 오답률과 개선된 출제 순서를 누린다.
 - 초반에 표본이 쌓이기 전에는 가중치가 `1.0`(균등 무작위)이고 오답률 배지도 숨겨져 어색하지 않다.
 - SQL 파일: [0002_bookmarks_and_stats.sql](../../supabase/migrations/0002_bookmarks_and_stats.sql). Supabase SQL Editor에서 한 번 실행하면 활성화된다.
+- 2026-11-30 추가: [0003_unsure_stats.sql](../../supabase/migrations/0003_unsure_stats.sql)이 `question_stats.unsure_count`(맞혔지만 "헷갈렸어요")를 더하고 집계 함수를 바꾼다. 실행 전에는 클라이언트가 그 열 없이 읽어 예전처럼 동작한다.
 - 재검토 조건: 사용자가 수천 명 규모로 커져 `refresh_question_stats()` 전체 스캔이 느려지면 `pg_cron` 야간 배치나 증분 집계로 전환한다.

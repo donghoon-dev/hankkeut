@@ -368,21 +368,21 @@ export function Feedback({ ref, q, correct, chosen, unsure, onUnsure }: Feedback
             <StarIcon filled={saved} />
             <span>{saved ? "담음" : "담기"}</span>
           </button>
-          {unsure !== null && (
-            <button
-              type="button"
-              onClick={onUnsure}
-              aria-pressed={unsure}
-              className={`min-h-11 shrink-0 rounded-full border px-3.5 text-[13px] transition ${
-                unsure ? "border-accent bg-accent-soft text-accent" : "border-line text-muted hover:border-accent/50"
-              }`}
-            >
-              {unsure ? "헷갈렸어요 ✓" : "헷갈렸어요"}
-            </button>
-          )}
         </div>
       </div>
-      {unsure && <p className="mt-1 text-[13px] text-muted">곧 다시 나와요.</p>}
+      {unsure !== null && (
+        <button
+          type="button"
+          onClick={onUnsure}
+          aria-pressed={unsure}
+          className={`mt-3 flex min-h-11 w-full items-center justify-between gap-3 rounded-2xl border px-4 py-2 text-left text-[14px] transition ${
+            unsure ? "border-accent bg-accent-soft text-accent" : "border-dashed border-line text-muted hover:border-accent/50"
+          }`}
+        >
+          <span>{unsure ? "곧 다시 나와요." : "찍어서 맞혔나요?"}</span>
+          <span className={`shrink-0 font-semibold ${unsure ? "" : "text-accent"}`}>{unsure ? "✓ 헷갈렸어요" : "헷갈렸어요"}</span>
+        </button>
+      )}
       <GlossaryText key={q.id} text={q.explanation} className="mt-2 text-[15px] leading-relaxed" />
 
       {q.words && (
