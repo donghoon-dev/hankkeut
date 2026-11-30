@@ -1,15 +1,15 @@
 # 지금 상태와 다음 할 일
 
-새로 이어받는 사람(또는 AI 도구)은 이 문서부터 읽는다. 작업을 끝낼 때마다 갱신한다. 마지막 갱신: 2026-11-29.
+새로 이어받는 사람(또는 AI 도구)은 이 문서부터 읽는다. 작업을 끝낼 때마다 갱신한다. 마지막 갱신: 2026-11-30.
 
 ## 한눈에
 
 | 항목 | 상태 |
 |---|---|
 | 배포 | https://hankkeut-gules.vercel.app/ (main push → Vercel 자동 배포) |
-| 버전 | `v0.6.0` — 제품 마일스톤 SemVer, `/changelog` · `CHANGELOG.md` · 홈 새 버전 배너 ([ADR 0009](adr/0009-versioning-and-changelog.md)) |
+| 버전 | `v0.6.1` — 제품 마일스톤 SemVer, `/changelog` · `CHANGELOG.md` · 홈 새 버전 배너 ([ADR 0009](adr/0009-versioning-and-changelog.md)) |
 | 저장소 | https://github.com/donghoon-dev/hankkeut |
-| 문제 | 197개 (맞춤법 76, 띄어쓰기 59, 어휘 62). 2026-11-29 추가분 119개는 원문 대조 검수를 거침 |
+| 문제 | 296개 (맞춤법 106, 띄어쓰기 98, 어휘 92). 2026-11-29 추가 119개·2026-11-30 추가 99개는 원문 대조 검수를 거침([검수 기록](reviews/content/)). 3지선다 13개 |
 | 학습·복습 | 학습 1회 = 3문제(약 1분), 영역 선택(`전체`/`맞춤법`/`띄어쓰기`/`어휘`, [ADR 0010](adr/0010-three-question-set-and-scope.md)), 라이트너 상자 9단계(1~180일), 새 문제 최소 1개 보장 + 난이도/인기 가중치([ADR 0011](adr/0011-bookmarks-sync-and-question-stats.md)), 끝까지 도전 모드 ([learning-design.md](product/learning-design.md)) |
 | 화면·접근성 | 밝은·어두운 모드 WCAG AA 통과, 뒤로 가기 확인, 320px 해설 스크롤, 44px 터치 영역, 띄어쓰기 교정 기호(`∨`/`‿`), 조항 바로가기 링크, 문법 용어 24개 터치 풀이(`GlossaryText`), 내 단어장(`Wordbook`), 해설 오답률 배지 완료 ([design.md](product/design.md)) |
 | 신고 | 해설 아래 링크 → GitHub 이슈, 라벨 `report` ([ADR 0007](adr/0007-report-via-github-issues.md)) |
@@ -31,7 +31,7 @@
 ## 다음 작업 (우선순위 순)
 
 1. **실기기 확인**: 실서비스(`https://hankkeut-gules.vercel.app/`)에서 Google 로그인 → 답 기록 + 단어장 기기 간 동기화 → 아이폰 PWA 복귀 동작을 확인한다(안 되면 이메일 6자리 코드 검토, ADR 0008).
-2. **문제 더 늘리기**: [batch-workflow.md](content/batch-workflow.md) 순서로 300~500문제까지 확장(`v1.0.0` 정식 기준).
+2. **문제 더 늘리기**: [batch-workflow.md](content/batch-workflow.md) 순서로 500문제까지 확장. 2지선다 기존 문제 중 헷갈리는 형태가 셋 이상인 것은 id를 유지한 채 보기를 늘린다(`v1.0.0` 정식 기준).
 3. **남은 다듬기(선택)**: Pretendard 글꼴 self-host 검토(오프라인 일관성), [첫 리뷰](reviews/2026-11-29-first-review.md) 잔여 항목.
 
 열린 결정은 [docs/README.md "결정 필요"](README.md#결정-필요-열려-있는-질문).

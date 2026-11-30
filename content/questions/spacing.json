@@ -1189,5 +1189,832 @@
         "query": "ㄹ수록"
       }
     ]
+  },
+  {
+    "id": "sc-jjeum",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "세 시쯤 만나자.",
+      "세 시 쯤 만나자."
+    ],
+    "answer": 0,
+    "explanation": "'쯤'은 '정도'를 뜻하는 접미사라 앞말에 붙여 써요.",
+    "example": "열 명쯤 왔다. / 내일쯤 도착할 거예요.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제2항"
+      },
+      {
+        "kind": "dict",
+        "word": "-쯤",
+        "query": "쯤"
+      }
+    ]
+  },
+  {
+    "id": "sc-gan-sai",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "서울과 부산 간 열차를 탔다.",
+      "서울과 부산간 열차를 탔다."
+    ],
+    "answer": 0,
+    "explanation": "'사이'나 '관계'를 뜻하는 '간'은 의존 명사라 띄어 써요. '이틀간'처럼 '동안'을 뜻할 때는 접미사라 붙여요.",
+    "example": "부모와 자식 간 / 국가 간 협력",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제42항"
+      },
+      {
+        "kind": "dict",
+        "word": "간"
+      }
+    ]
+  },
+  {
+    "id": "sc-gan-gigan",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "이틀간 푹 쉬었다.",
+      "이틀 간 푹 쉬었다."
+    ],
+    "answer": 0,
+    "explanation": "'동안'을 뜻하는 '-간'은 접미사라 앞말에 붙여 써요. '서울과 부산 간'처럼 사이를 뜻할 때는 띄어요.",
+    "example": "한 달간 / 십 년간",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제2항"
+      },
+      {
+        "kind": "dict",
+        "word": "-간",
+        "query": "간"
+      }
+    ]
+  },
+  {
+    "id": "sc-hu",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "졸업 후에 바로 취직했다.",
+      "졸업후에 바로 취직했다."
+    ],
+    "answer": 0,
+    "explanation": "'후'는 '뒤나 다음'을 뜻하는 명사라 앞말과 띄어 써요.",
+    "example": "식사 후 / 잠시 후에",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제2항"
+      },
+      {
+        "kind": "dict",
+        "word": "후"
+      }
+    ]
+  },
+  {
+    "id": "sc-ttae",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "어릴 때 살던 동네예요.",
+      "어릴때 살던 동네예요."
+    ],
+    "answer": 0,
+    "explanation": "'때'는 명사라 앞말과 띄어 써요. 다만 '그때, 이때'는 한 단어라 붙여요.",
+    "example": "밥 먹을 때 / 그때 그 사람",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제2항"
+      },
+      {
+        "kind": "dict",
+        "word": "때"
+      }
+    ]
+  },
+  {
+    "id": "sc-dongan",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "방학 동안 여행을 다녔다.",
+      "방학동안 여행을 다녔다."
+    ],
+    "answer": 0,
+    "explanation": "'동안'은 명사라 앞말과 띄어 써요. 다만 '그동안, 한동안, 오랫동안'은 한 단어라 붙여요.",
+    "example": "한 시간 동안 / 그동안 고마웠어요.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제2항"
+      },
+      {
+        "kind": "dict",
+        "word": "동안"
+      }
+    ]
+  },
+  {
+    "id": "sc-eoneusae",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "어느새 겨울이 왔다.",
+      "어느 새 겨울이 왔다."
+    ],
+    "answer": 0,
+    "explanation": "'어느 틈에 벌써'라는 뜻의 '어느새'는 한 단어(부사)라 붙여 써요.",
+    "example": "어느새 해가 졌다.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제2항"
+      },
+      {
+        "kind": "dict",
+        "word": "어느새"
+      }
+    ]
+  },
+  {
+    "id": "sc-jalmot",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "제가 잘못했어요. 용서해 주세요.",
+      "제가 잘 못했어요. 용서해 주세요."
+    ],
+    "answer": 0,
+    "explanation": "'틀리거나 그릇되게 하다'라는 뜻의 '잘못하다'는 한 단어라 붙여 써요. '잘 못하다'라고 띄우면 '능숙하게 하지 못하다'라는 다른 뜻이 돼요.",
+    "example": "내가 잘못했어. / 노래를 잘 못해.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제2항"
+      },
+      {
+        "kind": "dict",
+        "word": "잘못하다"
+      }
+    ]
+  },
+  {
+    "id": "sc-sasilsang",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "그 일은 사실상 불가능하다.",
+      "그 일은 사실 상 불가능하다."
+    ],
+    "answer": 0,
+    "explanation": "'그것과 관계된 입장'이나 '그것에 따름'을 뜻하는 '-상'은 접미사라 앞말에 붙여 써요.",
+    "example": "사실상 / 관계상 / 편의상",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제2항"
+      },
+      {
+        "kind": "dict",
+        "word": "-상",
+        "query": "상"
+      }
+    ]
+  },
+  {
+    "id": "sc-gateun",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "너 같은 친구가 있어서 좋아.",
+      "너같은 친구가 있어서 좋아."
+    ],
+    "answer": 0,
+    "explanation": "'같은'은 형용사 '같다'의 활용형이라 앞말과 띄어 써요. 조사 '같이'는 '눈같이'처럼 붙여 쓰니 구별해요.",
+    "example": "너 같은 사람 / 눈같이 희다",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제2항"
+      },
+      {
+        "kind": "dict",
+        "word": "같다"
+      }
+    ]
+  },
+  {
+    "id": "sc-dapge",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "학생답게 행동해라.",
+      "학생 답게 행동해라."
+    ],
+    "answer": 0,
+    "explanation": "'특성이나 자격이 있음'을 뜻하는 '-답다'는 접미사라 앞말에 붙여 써요.",
+    "example": "학생답게 / 너답지 않게",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제2항"
+      },
+      {
+        "kind": "dict",
+        "word": "-답다",
+        "query": "답다"
+      }
+    ]
+  },
+  {
+    "id": "sc-kkiri",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "우리끼리 먼저 가자.",
+      "우리 끼리 먼저 가자."
+    ],
+    "answer": 0,
+    "explanation": "'그 부류만이 서로 함께'를 뜻하는 '-끼리'는 접미사라 앞말에 붙여 써요.",
+    "example": "친구끼리 / 남자끼리",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제2항"
+      },
+      {
+        "kind": "dict",
+        "word": "-끼리",
+        "query": "끼리"
+      }
+    ]
+  },
+  {
+    "id": "sc-jjae",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "비가 사흘째 내리고 있다.",
+      "비가 사흘 째 내리고 있다."
+    ],
+    "answer": 0,
+    "explanation": "'차례'나 '동안 계속됨'을 뜻하는 '-째'는 접미사라 앞말에 붙여 써요.",
+    "example": "둘째 / 이틀째 / 며칠째",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제2항"
+      },
+      {
+        "kind": "dict",
+        "word": "-째",
+        "query": "째"
+      }
+    ]
+  },
+  {
+    "id": "sc-ssik",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "하나씩 차례대로 오세요.",
+      "하나 씩 차례대로 오세요."
+    ],
+    "answer": 0,
+    "explanation": "'그 수량이나 크기로 나뉘거나 되풀이됨'을 뜻하는 '-씩'은 접미사라 앞말에 붙여 써요.",
+    "example": "조금씩 / 두 개씩",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제2항"
+      },
+      {
+        "kind": "dict",
+        "word": "-씩",
+        "query": "씩"
+      }
+    ]
+  },
+  {
+    "id": "sc-nae",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "기간 내에 서류를 내세요.",
+      "기간내에 서류를 내세요."
+    ],
+    "answer": 0,
+    "explanation": "'일정한 범위의 안'을 뜻하는 '내'는 의존 명사라 앞말과 띄어 써요.",
+    "example": "건물 내 / 일주일 내로",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제42항"
+      },
+      {
+        "kind": "dict",
+        "word": "내"
+      }
+    ]
+  },
+  {
+    "id": "sc-oe",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "관계자 외 출입 금지",
+      "관계자외 출입 금지"
+    ],
+    "answer": 0,
+    "explanation": "'일정한 범위나 한계를 벗어남'을 뜻하는 '외'는 의존 명사라 앞말과 띄어 써요.",
+    "example": "그 외에 / 가족 외의 사람",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제42항"
+      },
+      {
+        "kind": "dict",
+        "word": "외"
+      }
+    ]
+  },
+  {
+    "id": "sc-cha-suffix",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "인사차 잠깐 들렀어요.",
+      "인사 차 잠깐 들렀어요."
+    ],
+    "answer": 0,
+    "explanation": "'목적'을 뜻하는 '-차'는 접미사라 앞말에 붙여 써요. '-던 차에'처럼 '어떤 기회나 순간'을 뜻할 때는 의존 명사라 띄어요.",
+    "example": "연수차 / 사업차 출국했다.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제42항"
+      },
+      {
+        "kind": "dict",
+        "word": "-차",
+        "query": "차"
+      }
+    ]
+  },
+  {
+    "id": "sc-cha-noun",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "막 나가려던 차에 전화가 왔다.",
+      "막 나가려던차에 전화가 왔다."
+    ],
+    "answer": 0,
+    "explanation": "'어떠한 일을 하던 기회나 순간'을 뜻하는 '차'는 의존 명사라 앞말과 띄어 써요.",
+    "example": "잠이 들려던 차에 / 마침 생각하던 차였다.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제42항"
+      },
+      {
+        "kind": "dict",
+        "word": "차"
+      }
+    ]
+  },
+  {
+    "id": "sc-ttaemun",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "너 때문에 웃었어.",
+      "너때문에 웃었어."
+    ],
+    "answer": 0,
+    "explanation": "'때문'은 의존 명사라 앞말과 띄어 써요.",
+    "example": "비 때문에 / 그 때문에",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제42항"
+      },
+      {
+        "kind": "dict",
+        "word": "때문"
+      }
+    ]
+  },
+  {
+    "id": "sc-yeogijeogi",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "여기저기 돌아다녔다.",
+      "여기 저기 돌아다녔다."
+    ],
+    "answer": 0,
+    "explanation": "'여러 곳'을 뜻하는 '여기저기'는 한 단어라 붙여 써요.",
+    "example": "여기저기서 / 이곳저곳",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제2항"
+      },
+      {
+        "kind": "dict",
+        "word": "여기저기"
+      }
+    ]
+  },
+  {
+    "id": "sc-daeumnal",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "출장 다녀온 다음 날 바로 출근했다.",
+      "출장 다녀온 다음날 바로 출근했다."
+    ],
+    "answer": 0,
+    "explanation": "'어떤 일이 있은 바로 그 이튿날'은 '다음 날'로 띄어 써요. 붙여 쓴 '다음날'은 '정해지지 않은 미래의 어느 날'이라는 다른 단어예요.",
+    "example": "다음 날 아침 / 다음날 또 만나요.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제2항"
+      },
+      {
+        "kind": "dict",
+        "word": "다음날"
+      }
+    ]
+  },
+  {
+    "id": "sc-yeoreogaji",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "여러 가지 방법이 있어요.",
+      "여러가지 방법이 있어요."
+    ],
+    "answer": 0,
+    "explanation": "'가지'는 종류를 세는 단위 명사라 앞말과 띄어 써요.",
+    "example": "두 가지 / 몇 가지",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제43항"
+      },
+      {
+        "kind": "dict",
+        "word": "가지"
+      }
+    ]
+  },
+  {
+    "id": "sc-amugeot",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "아무것도 몰라요.",
+      "아무 것도 몰라요."
+    ],
+    "answer": 0,
+    "explanation": "'아무것'은 한 단어(대명사)라 붙여 써요.",
+    "example": "아무것이나 / 아무것도 아니다",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제2항"
+      },
+      {
+        "kind": "dict",
+        "word": "아무것"
+      }
+    ]
+  },
+  {
+    "id": "sc-boda",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "동생이 나보다 키가 크다.",
+      "동생이 나 보다 키가 크다."
+    ],
+    "answer": 0,
+    "explanation": "비교를 나타내는 '보다'는 조사라 앞말에 붙여 써요.",
+    "example": "어제보다 / 생각보다 쉽다",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제41항"
+      },
+      {
+        "kind": "dict",
+        "word": "보다"
+      }
+    ]
+  },
+  {
+    "id": "sc-mae",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "매 순간 최선을 다했다.",
+      "매순간 최선을 다했다."
+    ],
+    "answer": 0,
+    "explanation": "'하나하나의 모든'을 뜻하는 '매'는 관형사라 뒷말과 띄어 써요. 다만 '매일, 매주, 매년'처럼 한 단어가 된 말은 붙여요.",
+    "example": "매 경기 / 매일 아침",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제2항"
+      },
+      {
+        "kind": "dict",
+        "word": "매"
+      }
+    ]
+  },
+  {
+    "id": "sc-handu",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "사과를 한두 개만 주세요.",
+      "사과를 한 두 개만 주세요."
+    ],
+    "answer": 0,
+    "explanation": "'하나나 둘쯤'을 뜻하는 '한두'는 한 단어(관형사)라 붙여 써요.",
+    "example": "한두 번 / 두세 명",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제2항"
+      },
+      {
+        "kind": "dict",
+        "word": "한두"
+      }
+    ]
+  },
+  {
+    "id": "sc-yeo",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "10여 명이 모였다.",
+      "10 여 명이 모였다."
+    ],
+    "answer": 0,
+    "explanation": "'그 수를 넘음'을 뜻하는 '-여'는 접미사라 앞말에 붙여 써요.",
+    "example": "20여 년 / 백여 개",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제2항"
+      },
+      {
+        "kind": "dict",
+        "word": "-여",
+        "query": "여"
+      }
+    ]
+  },
+  {
+    "id": "sc-yak",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "약 30분 걸려요.",
+      "약30분 걸려요."
+    ],
+    "answer": 0,
+    "explanation": "'대략'을 뜻하는 '약'은 관형사라 뒷말과 띄어 써요.",
+    "example": "약 두 시간 / 약 3킬로미터",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제2항"
+      },
+      {
+        "kind": "dict",
+        "word": "약"
+      }
+    ]
+  },
+  {
+    "id": "sc-geuttae",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "그때 그 말을 했어야 했다.",
+      "그 때 그 말을 했어야 했다."
+    ],
+    "answer": 0,
+    "explanation": "'앞에서 이야기한 어떤 때'를 뜻하는 '그때'는 한 단어라 붙여 써요.",
+    "example": "그때부터 / 그때그때",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제2항"
+      },
+      {
+        "kind": "dict",
+        "word": "그때"
+      }
+    ]
+  },
+  {
+    "id": "sc-hanpyeon",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "한편으로는 걱정도 됐다.",
+      "한 편으로는 걱정도 됐다."
+    ],
+    "answer": 0,
+    "explanation": "'어떤 일의 한 측면'을 뜻하는 '한편'은 한 단어라 붙여 써요. '영화 한 편'처럼 수를 셀 때는 띄어요.",
+    "example": "한편 / 영화 한 편",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제2항"
+      },
+      {
+        "kind": "dict",
+        "word": "한편"
+      }
+    ]
+  },
+  {
+    "id": "sc-eolmajeon",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "얼마 전에 이사했어요.",
+      "얼마전에 이사했어요."
+    ],
+    "answer": 0,
+    "explanation": "'얼마 전'의 '전'은 '앞'을 뜻하는 명사라 앞말과 띄어 써요.",
+    "example": "며칠 전 / 출발 전에",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제2항"
+      },
+      {
+        "kind": "dict",
+        "word": "전"
+      }
+    ]
+  },
+  {
+    "id": "sc-geol",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "그때 미리 말할걸.",
+      "그때 미리 말할 걸."
+    ],
+    "answer": 0,
+    "explanation": "뉘우침이나 아쉬움을 나타내는 '-ㄹ걸'은 어미라 붙여 써요. '먹을 걸 샀다'처럼 '것을'의 준말일 때는 띄어요.",
+    "example": "좀 더 일찍 올걸. / 먹을 걸 사 왔어.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제42항"
+      },
+      {
+        "kind": "dict",
+        "word": "-ㄹ걸",
+        "query": "ㄹ걸"
+      }
+    ]
+  },
+  {
+    "id": "sc-lge",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "내일 다시 연락할게.",
+      "내일 다시 연락할 게."
+    ],
+    "answer": 0,
+    "explanation": "약속이나 의지를 나타내는 '-ㄹ게'는 어미라 붙여 써요.",
+    "example": "곧 갈게. / 내가 할게요.",
+    "refs": [
+      {
+        "kind": "dict",
+        "word": "-ㄹ게",
+        "query": "ㄹ게"
+      }
+    ]
+  },
+  {
+    "id": "sc-ppundeoreo",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "이 식당은 비쌀뿐더러 맛도 없다.",
+      "이 식당은 비쌀 뿐더러 맛도 없다."
+    ],
+    "answer": 0,
+    "explanation": "'그것만이 아니라 더 나아가'를 뜻하는 '-ㄹ뿐더러'는 어미라 붙여 써요. '웃을 뿐이다'의 '뿐'은 의존 명사라 띄어요.",
+    "example": "그는 똑똑할뿐더러 성실하다. / 그저 웃을 뿐이다.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제42항"
+      },
+      {
+        "kind": "dict",
+        "word": "-ㄹ뿐더러",
+        "query": "ㄹ뿐더러"
+      }
+    ]
+  },
+  {
+    "id": "sc-cheok",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "모르는 척 지나갔다.",
+      "모르는척 지나갔다."
+    ],
+    "answer": 0,
+    "explanation": "'그럴듯하게 꾸미는 거짓 태도'를 뜻하는 '척'은 의존 명사라 앞말과 띄어 써요.",
+    "example": "못 본 척 / 아는 척",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제42항"
+      },
+      {
+        "kind": "dict",
+        "word": "척"
+      }
+    ]
+  },
+  {
+    "id": "sc-ri",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "그가 거짓말을 했을 리가 없다.",
+      "그가 거짓말을 했을리가 없다."
+    ],
+    "answer": 0,
+    "explanation": "'까닭이나 이치'를 뜻하는 '리'는 의존 명사라 앞말과 띄어 써요.",
+    "example": "그럴 리 없어. / 모를 리가 있나.",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제42항"
+      },
+      {
+        "kind": "dict",
+        "word": "리"
+      }
+    ]
+  },
+  {
+    "id": "sc-baram",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "늦잠을 자는 바람에 지각했다.",
+      "늦잠을 자는바람에 지각했다."
+    ],
+    "answer": 0,
+    "explanation": "'뒷말의 원인이나 근거'를 뜻하는 '바람'은 의존 명사라 앞말과 띄어 써요.",
+    "example": "서두르는 바람에 / 비가 오는 바람에",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제42항"
+      },
+      {
+        "kind": "dict",
+        "word": "바람"
+      }
+    ]
+  },
+  {
+    "id": "sc-daesin",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "밥 대신 빵을 먹었다.",
+      "밥대신 빵을 먹었다."
+    ],
+    "answer": 0,
+    "explanation": "'대신'은 명사라 앞말과 띄어 써요.",
+    "example": "나 대신 / 그 대신",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제2항"
+      },
+      {
+        "kind": "dict",
+        "word": "대신"
+      }
+    ]
+  },
+  {
+    "id": "sc-onjongil",
+    "prompt": "바르게 띄어 쓴 것은?",
+    "options": [
+      "온종일 비가 내렸다.",
+      "온 종일 비가 내렸다."
+    ],
+    "answer": 0,
+    "explanation": "'아침부터 저녁까지'를 뜻하는 '온종일'은 한 단어라 붙여 써요.",
+    "example": "온종일 / 하루 종일",
+    "refs": [
+      {
+        "kind": "rule",
+        "detail": "제2항"
+      },
+      {
+        "kind": "dict",
+        "word": "온종일"
+      }
+    ]
   }
 ]

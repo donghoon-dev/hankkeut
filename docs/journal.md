@@ -33,3 +33,7 @@
 - `v0.4.0`: 즐겨찾기(담아두기, `src/lib/bookmarks.ts`) 및 영역별 모아보기·복습이 가능한 '내 단어장'(`Wordbook`) 추가.
 - `v0.5.0`: 틀릴 때까지 연속 정답 최고 기록을 세우는 '끝까지 도전' 모드(`EndlessQuiz`)와 홈 오늘 남은 복습 수·영역별 진행률·잔디 단계 안내 추가.
 - `v0.6.0`: 단어장 LWW 서버 동기화(`user_bookmarks`) 및 문제별 오답률 표시·난이도/인기 기반 Efraimidis-Spirakis 가중치 출제 알고리즘 구현([ADR 0011](adr/0011-bookmarks-sync-and-question-stats.md), `supabase/migrations/0002_bookmarks_and_stats.sql`), `/privacy` 반영. Supabase SQL Editor에서 `0002` 실행 완료.
+
+## 2026-11-30
+
+- 문제 100개 초안(띄어쓰기 40, 맞춤법 30, 어휘 30, 3지선다 11) → 영역별 독립 검수. 99개 추가(sc-cheotbeonjjae는 제43항 다만으로 '첫번째'도 허용될 수 있어 제외), 33개 수정. 3지선다 중 2개는 억지 오답이라 2지로 줄임. 총 296문제, v0.6.1.
