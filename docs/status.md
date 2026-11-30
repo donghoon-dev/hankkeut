@@ -24,7 +24,7 @@
 - [x] Supabase → Authentication → URL Configuration: Site URL `https://hankkeut-gules.vercel.app`, Redirect URLs에 `https://hankkeut-gules.vercel.app/**`와 `http://localhost:3123/**`
 - [x] Vercel 환경 변수 2개(`.env.example`) 넣고 다시 배포 (실서비스 홈 화면에 "기록 지키기" 카드 확인)
 - [x] Google Auth Platform → Branding(`한 끗`, `https://hankkeut-gules.vercel.app/privacy`) 저장 후 Audience `Publish app` 완료 (`In production`)
-- [ ] Supabase SQL Editor에서 `supabase/migrations/0003_unsure_stats.sql` 실행 (문제 통계에 "헷갈렸어요" 수 반영. 안 해도 앱은 예전처럼 동작)
+- [x] Supabase SQL Editor에서 `supabase/migrations/0003_unsure_stats.sql` 실행 완료 (문제 통계에 "헷갈렸어요" 수 반영)
 - [x] Supabase SQL Editor에서 `supabase/migrations/0002_bookmarks_and_stats.sql` 실행 완료 (단어장 서버 동기화 + 문제별 오답률·가중치 집계 활성화, [ADR 0011](adr/0011-bookmarks-sync-and-question-stats.md))
 
 `.env.local`은 만든 사람의 컴퓨터에만 있다. 다른 컴퓨터에서 로그인까지 띄우려면 Supabase 대시보드 → Project Settings → API에서 URL과 publishable 키를 다시 복사한다(둘 다 공개 값). DB 비밀번호는 앱이 쓰지 않고 어디에도 적어 두지 않았다. 필요하면 대시보드에서 재설정한다.
